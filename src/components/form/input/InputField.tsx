@@ -13,12 +13,16 @@ interface InputProps {
   step?: number;
   disabled?: boolean;
   success?: boolean;
-  error?: boolean;
+  error?: string;
+  values?: string;
   hint?: string; // Optional hint text
+  onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
+
 }
 
 const Input: FC<InputProps> = ({
-  type = "text",
+  onBlur,
+  type ,
   id,
   name,
   placeholder,
@@ -29,10 +33,11 @@ const Input: FC<InputProps> = ({
   max,
   step,
   disabled = false,
-  success = false,
-  error = false,
-  hint,
+  success,
+  error  ,
+  values,
 }) => {
+  console.log("errorss>>",error);
   // Determine input styles based on state (disabled, success, error)
   let inputClasses = `h-11 w-full rounded-lg border appearance-none px-4 py-2.5 text-sm shadow-theme-xs placeholder:text-gray-400 focus:outline-hidden focus:ring-3 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30 dark:focus:border-brand-800 ${className}`;
 
@@ -48,10 +53,12 @@ const Input: FC<InputProps> = ({
   }
 
   return (
-    <div className="relative">
+    <div className="relative h-[50px]">
       <input
         type={type}
         id={id}
+        onBlur={onBlur}
+        value={values}
         name={name}
         placeholder={placeholder}
         defaultValue={defaultValue}
@@ -61,10 +68,11 @@ const Input: FC<InputProps> = ({
         step={step}
         disabled={disabled}
         className={inputClasses}
+         
+        
       />
 
-      {/* Optional Hint Text */}
-      {hint && (
+      {error && (
         <p
           className={`mt-1.5 text-xs ${
             error
@@ -74,7 +82,7 @@ const Input: FC<InputProps> = ({
               : "text-gray-500"
           }`}
         >
-          {hint}
+          {error}
         </p>
       )}
     </div>
