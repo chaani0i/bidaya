@@ -23,4 +23,5 @@ const useAuth = () => {
   return { user, logIn, signUp, logOut, setUser };
 };
 
+
 export default useAuth;

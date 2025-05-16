@@ -29,3 +29,7 @@ export const loginUser = async (values: any) => {
 
   return response;
 };
+export const getProfile = async () => {
+  const response = await apiClient.get(endpoints.PROFILE);
+  return response;
+};

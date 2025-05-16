@@ -7,20 +7,41 @@ import { ThemeProvider } from '@/context/ThemeContext';
 import { SidebarProvider } from '@/context/SidebarContext';
 import AuthContext from '@/auth/context';
 import { Toaster } from 'react-hot-toast';
-import { useRouter } from "next/navigation";
-import storage from '../auth/storage'
+import { useRouter,usePathname } from "next/navigation";
+import { getProfile } from "@/api/services/auth";
 export default function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
   const [user, setUser,] = useState("");
   const router = useRouter(); 
-  console.log("userdaa",user);
-  useEffect(() => {
-    const token = storage.getToken();
-    console.log("tokendata",token);
-    if (!token) {
-      router.push("/signin");  
-    }
+  const pathname = usePathname();
+  const allowedRoutes = [
+    "/",
+    "/signin",
     
+  ];
+  useEffect(() => {
+    const token = localStorage.getItem('authToken');
+
+    if (!token) {
+      router.push('/signin');
+      return;
+    }
+    const fetchUser = async () => {
+      await getProfile()
+        .then((result) => {
+          setUser(result?.data?.data);
+           
+        })
+        .catch(() => {
+          if (!allowedRoutes.includes(pathname)) {
+            router.push("/signin");
+            localStorage.removeItem("authToken");
+          }
+        });
+    };
+    fetchUser();
+
+     
   }, []);
   return (
     <QueryClientProvider client={queryClient}>
