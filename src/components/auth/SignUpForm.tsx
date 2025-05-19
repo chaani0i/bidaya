@@ -33,7 +33,6 @@ export default function SignUpForm() {
     initialValues: {
       firstName: "",
       lastName: "",
-      
       email: "",
       password: "",
       

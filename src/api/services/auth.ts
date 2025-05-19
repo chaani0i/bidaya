@@ -1,17 +1,14 @@
 import apiClient from "../client";
 import endpoints from "../endpoints";
 
-export const registerUser = async (values: any) => {
-  console.log(values);
+export const registerUser = async ({values}) => {
   const response = await apiClient.post(endpoints.REGISTER, {
     data: {
       attributes: {
         firstName: values.firstName,
-        lastName: values.lastName,
-       
+        lastName: values.lastName,       
         email: values.email,
         password: values.password,
-        
       },
     },
   });

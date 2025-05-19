@@ -1,4 +1,3 @@
-// app/providers.tsx
 'use client';
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -7,49 +6,66 @@ import { ThemeProvider } from '@/context/ThemeContext';
 import { SidebarProvider } from '@/context/SidebarContext';
 import AuthContext from '@/auth/context';
 import { Toaster } from 'react-hot-toast';
-import { useRouter,usePathname } from "next/navigation";
-import { getProfile } from "@/api/services/auth";
+import { useRouter, usePathname } from 'next/navigation';
+import { getProfile } from '@/api/services/auth';
+import Loader from '@/components/common/Loader';
+
 export default function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
-  const [user, setUser,] = useState("");
-  const router = useRouter(); 
+  const [user, setUser] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
+
+  const router = useRouter();
   const pathname = usePathname();
-  const allowedRoutes = [
-    "/",
-    "/signin",
-    
-  ];
+
+  const allowedRoutes = ['/signin',"/signup"];
+
   useEffect(() => {
     const token = localStorage.getItem('authToken');
 
-    if (!token) {
-      router.push('/signin');
-      return;
-    }
-    const fetchUser = async () => {
-      await getProfile()
-        .then((result) => {
-          setUser(result?.data?.data);
-           
-        })
-        .catch(() => {
-          if (!allowedRoutes.includes(pathname)) {
-            router.push("/signin");
-            localStorage.removeItem("authToken");
-          }
-        });
-    };
-    fetchUser();
+    const handleAuth = async () => {
+      
+      if (!token) {
+        if (!allowedRoutes.includes(pathname)) {
+          router.push('/signin');
+        }
+        setIsLoading(false);
+        return;
+      }
 
+      try {
+        const result = await getProfile();
+        setUser(result?.data?.data);
+      } catch {
+        localStorage.removeItem('authToken');
+        if (!allowedRoutes.includes(pathname)) {
+          router.push('/signin');
+        }
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    handleAuth();
+  }, [pathname, router]);
+
+   
+  if (isLoading) {
+    return <Loader />;
+  }
+
+  if (!user && !allowedRoutes.includes(pathname)) {
      
-  }, []);
+    return null;
+  }
+
   return (
     <QueryClientProvider client={queryClient}>
-          <ThemeProvider>
-              <AuthContext.Provider value={{ user, setUser }}>
-              <Toaster position="top-right" reverseOrder={false} />           
-        <SidebarProvider>{children}</SidebarProvider>
-              </AuthContext.Provider>
+      <ThemeProvider>
+        <AuthContext.Provider value={{ user, setUser }}>
+          <Toaster position="top-right" reverseOrder={false} />
+          <SidebarProvider>{children}</SidebarProvider>
+        </AuthContext.Provider>
       </ThemeProvider>
     </QueryClientProvider>
   );
