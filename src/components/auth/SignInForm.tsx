@@ -26,7 +26,7 @@ export default function SignInForm() {
     handleBlur,
     errors,
     touched,
-    isSubmitting,
+
   } = useFormik({
     enableReinitialize: false,
     initialValues: {
@@ -55,24 +55,6 @@ export default function SignInForm() {
         });
     },
   });
-
-  // const handleLoginClick = async () => {
-  //   const values = {
-  //     email: "sadam@gmail.com",
-  //     password: "sadam1230",
-  //   };
-  
-  //   try {
-  //     const response = await mutateAsync(values);
-  //     console.log(response);
-  //   } catch (error) {
-  //     console.log("Login failed:", error);
-  //   }
-  // };
-  
-  
-
-
   return (
     <div className="flex flex-col flex-1 lg:w-1/2 w-full">
       <div className="w-full max-w-md sm:pt-10 mx-auto mb-5">
@@ -155,15 +137,15 @@ export default function SignInForm() {
                   </Label>
                   <Input
                     placeholder="info@gmail.com"
+                    name="email"
                     type="email"
                     id="email"
                     onBlur={handleBlur}
                     onChange={handleChange}
                      
-                    values={values.email}
+                    value={values.email}
                     error={touched.email && errors.email}
-                    isSubmitting={isSubmitting}
-                    touched={touched}           
+                            
 
                   />
                 </div>
@@ -174,16 +156,16 @@ export default function SignInForm() {
                   <div className="relative">
                     <Input
                       id="password"
+                      name="password"
                       type={showPassword ? "text" : "password"}
                       placeholder="Enter your password"
                       onBlur={handleBlur}
                       onChange={handleChange}
                        
-                      values={values.password}
+                      value={values.password}
                       error={touched.password && errors.password}
                       
-                      isSubmitting={isSubmitting}
-                      touched={touched} 
+                       
                     />
                     <span
                       onClick={() => setShowPassword(!showPassword)}

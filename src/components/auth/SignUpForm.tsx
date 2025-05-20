@@ -15,9 +15,7 @@ import Button from "../ui/button/Button";
 
 export default function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
-  const [isChecked, setIsChecked] = useState(false);
-  
-  const router = useRouter();
+   const router = useRouter();
   const { signUp } = useAuth();
   const { mutateAsync, } = useRegisterMutation();
   const {
@@ -27,7 +25,7 @@ export default function SignUpForm() {
     handleBlur,
     errors,
     touched,
-     
+
   } = useFormik({
     enableReinitialize: false,
     initialValues: {
@@ -35,7 +33,7 @@ export default function SignUpForm() {
       lastName: "",
       email: "",
       password: "",
-      
+      termsAndCondition: false,
     },
     validationSchema: signUpValidation,
     onSubmit: async (values) => {
@@ -50,7 +48,7 @@ export default function SignUpForm() {
             });
             signUp(response?.data);
             router.push("/signin");
-             
+
           }
         })
         .catch((error) => {
@@ -151,12 +149,11 @@ export default function SignUpForm() {
                       name="firstName"
                       placeholder="Enter your first name"
                       id="firstName"
-                       
                       value={values.firstName}
                       onChange={handleChange}
                       onBlur={handleBlur}
-                      error={touched.firstName && errors.firstName}   
-           
+                      error={touched.firstName && errors.firstName}
+
                     />
                   </div>
                   {/* <!-- Last Name --> */}
@@ -166,19 +163,13 @@ export default function SignUpForm() {
                     </Label>
                     <Input
                       type="text"
-                       
                       name="lastName"
                       placeholder="Enter your last name"
                       id="lastName"
-           
-         
-         
-           
-           
-          value={values.lastName}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          error={touched.lastName && errors.lastName}
+                      value={values.lastName}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.lastName && errors.lastName}
                     />
                   </div>
                 </div>
@@ -189,16 +180,13 @@ export default function SignUpForm() {
                   </Label>
                   <Input
                     type="email"
-                    
                     name="email"
                     placeholder="Enter your email"
                     id="email"
-        
-         
-                 value={values.email}
-                  onChange={handleChange}
-                 onBlur={handleBlur}
-                  error={touched.email && errors.email}
+                    value={values.email}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    error={touched.email && errors.email}
                   />
                 </div>
                 {/* <!-- Password --> */}
@@ -208,20 +196,14 @@ export default function SignUpForm() {
                   </Label>
                   <div className="relative">
                     <Input
+                      type={showPassword ? "text" : "password"}
+                      name="password"
                       placeholder="Enter your password"
                       id="password"
-                       
-                      
                       value={values.password}
                       onChange={handleChange}
                       onBlur={handleBlur}
-                       
                       error={touched.password && errors.password}
-
-
-
-
-                      type={showPassword ? "text" : "password"}
                     />
                     <span
                       onClick={() => setShowPassword(!showPassword)}
@@ -236,13 +218,18 @@ export default function SignUpForm() {
                   </div>
                 </div>
                 {/* <!-- Checkbox --> */}
-                <div className="flex items-center gap-3">
-                  <Checkbox
+                <div className="flex items-center gap-3 mb-5">
+                <Checkbox
+                    id="checkbox"
+                    name="termsAndCondition"
                     className="w-5 h-5"
-                    checked={isChecked}
-                    onChange={setIsChecked}
-                  />
-                  <p className="inline-block font-normal text-gray-500 dark:text-gray-400">
+                    value={values.termsAndCondition}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    error={touched.termsAndCondition && errors.termsAndCondition}
+                    />
+
+                  <p className="inline-block font-normal text-gray-500 dark:text-gray-400 ">
                     By creating an account means you agree to the{" "}
                     <span className="text-gray-800 dark:text-white/90">
                       Terms and Conditions,
@@ -255,7 +242,7 @@ export default function SignUpForm() {
                 </div>
                 {/* <!-- Button --> */}
                 <div>
-                  <Button  onClick={handleSubmit} className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
+                  <Button onClick={handleSubmit} className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
                     Sign Up
                   </Button>
                 </div>

@@ -2,21 +2,23 @@ import React, { FC } from "react";
 
 interface InputProps {
   type?: "text" | "number" | "email" | "password" | "date" | "time" | string;
-  id?: string;
-  name?: string;
+  
+  name: string;
   placeholder?: string;
-  defaultValue?: string | number;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  id?: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void;
+  error?: string |false;
   className?: string;
+  hint?: string; // Optional hint text
   min?: string;
   max?: string;
   step?: number;
   disabled?: boolean;
   success?: boolean;
-  error?: string;
-  values?: string;
-  hint?: string; // Optional hint text
-  onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
+  defaultValue?: string | number;
+   
 
 }
 
@@ -35,7 +37,7 @@ const Input: FC<InputProps> = ({
   disabled = false,
   success,
   error  ,
-  values,
+  value,
 }) => {
   console.log("errorss>>",error);
   // Determine input styles based on state (disabled, success, error)
@@ -58,7 +60,7 @@ const Input: FC<InputProps> = ({
         type={type}
         id={id}
         onBlur={onBlur}
-        value={values}
+        value={value}
         name={name}
         placeholder={placeholder}
         defaultValue={defaultValue}

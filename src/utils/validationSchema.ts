@@ -12,10 +12,10 @@ export const signUpValidation = yup.object().shape({
     .min(8, ({ min }) => `Password must be at least ${min} characters`)
     .required("Password is required."),
  
-  // termsAndCondition: yup
-  //   .bool()
-  //   .oneOf([true], "Please Accept Terms & Conditions")
-  //   .default(false),
+  termsAndCondition: yup
+    .bool()
+    .oneOf([true], "Please Accept Terms & Conditions")
+    .default(false),
 });
 
 export const loginValidation = yup.object().shape({
