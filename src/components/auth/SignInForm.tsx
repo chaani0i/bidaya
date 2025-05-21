@@ -1,15 +1,60 @@
 "use client";
+import { useLoginMutation } from "@/api/actions/auth";
+import useAuth from "@/auth/useAuth";
 import Checkbox from "@/components/form/input/Checkbox";
 import Input from "@/components/form/input/InputField";
 import Label from "@/components/form/Label";
 import Button from "@/components/ui/button/Button";
 import { ChevronLeftIcon, EyeCloseIcon, EyeIcon } from "@/icons";
+import { loginValidation } from "@/utils/validationSchema";
 import Link from "next/link";
-import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 
+import React, { useState } from "react";
+import { useFormik } from "formik";
+import Toast from "../common/Toast";
 export default function SignInForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
+  const router = useRouter();
+  const { logIn } = useAuth();
+  const { mutateAsync } = useLoginMutation();
+  const {
+    handleSubmit,
+    values,
+    handleChange,
+    handleBlur,
+    errors,
+    touched,
+
+  } = useFormik({
+    enableReinitialize: false,
+    initialValues: {
+      email: "",
+      password: "",
+    },
+    validationSchema: loginValidation,
+    onSubmit: async (values) => {
+      console.log("valuews of signin",values);
+      await mutateAsync(values)
+        .then((response) => {
+          if (response?.status === 200) {
+            Toast({
+              type: "success",
+              message: "Login successful!",
+            });
+            logIn(response?.data);
+            router.push("/");
+          }
+        })
+        .catch(() => {
+          Toast({
+            type: "error",
+            message:"No user found with this email",
+          });
+        });
+    },
+  });
   return (
     <div className="flex flex-col flex-1 lg:w-1/2 w-full">
       <div className="w-full max-w-md sm:pt-10 mx-auto mb-5">
@@ -90,7 +135,19 @@ export default function SignInForm() {
                   <Label>
                     Email <span className="text-error-500">*</span>{" "}
                   </Label>
-                  <Input placeholder="info@gmail.com" type="email" />
+                  <Input
+                    placeholder="info@gmail.com"
+                    name="email"
+                    type="email"
+                    id="email"
+                    onBlur={handleBlur}
+                    onChange={handleChange}
+                     
+                    value={values.email}
+                    error={touched.email && errors.email}
+                            
+
+                  />
                 </div>
                 <div>
                   <Label>
@@ -98,8 +155,17 @@ export default function SignInForm() {
                   </Label>
                   <div className="relative">
                     <Input
+                      id="password"
+                      name="password"
                       type={showPassword ? "text" : "password"}
                       placeholder="Enter your password"
+                      onBlur={handleBlur}
+                      onChange={handleChange}
+                       
+                      value={values.password}
+                      error={touched.password && errors.password}
+                      
+                       
                     />
                     <span
                       onClick={() => setShowPassword(!showPassword)}
@@ -128,7 +194,7 @@ export default function SignInForm() {
                   </Link>
                 </div>
                 <div>
-                  <Button className="w-full" size="sm">
+                  <Button   className="w-full" size="sm" onClick={handleSubmit}>
                     Sign in
                   </Button>
                 </div>

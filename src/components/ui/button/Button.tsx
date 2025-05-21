@@ -41,9 +41,10 @@ const Button: React.FC<ButtonProps> = ({
         sizeClasses[size]
       } ${variantClasses[variant]} ${
         disabled ? "cursor-not-allowed opacity-50" : ""
-      }`}
+        }`}
+      type="submit"
       onClick={onClick}
-      disabled={disabled}
+       
     >
       {startIcon && <span className="flex items-center">{startIcon}</span>}
       {children}
