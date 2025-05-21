@@ -2,24 +2,21 @@ import React, { FC } from "react";
 
 interface InputProps {
   type?: "text" | "number" | "email" | "password" | "date" | "time" | string;
-  
   name: string;
   placeholder?: string;
   id?: string;
-  value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void;
-  error?: string |false;
+  error?: string | false;
   className?: string;
-  hint?: string; // Optional hint text
+  hint?: string;
   min?: string;
   max?: string;
   step?: number;
   disabled?: boolean;
   success?: boolean;
   defaultValue?: string | number;
-   
-
 }
 
 const Input: FC<InputProps> = ({
