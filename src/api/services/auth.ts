@@ -1,7 +1,18 @@
 import apiClient from "../client";
 import endpoints from "../endpoints";
 
-export const registerUser = async ({values}) => {
+interface RegisterUserValues {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+}
+
+interface LoginUserValues {
+  email: string;
+  password: string;
+}
+export const registerUser = async ({ values }: { values: RegisterUserValues }) => {
   const response = await apiClient.post(endpoints.REGISTER, {
     data: {
       attributes: {
@@ -16,16 +27,16 @@ export const registerUser = async ({values}) => {
   return response;
 };
 
-export const loginUser = async (values: any) => {
+export const loginUser = async (values: LoginUserValues) => {
   const response = await apiClient.post(endpoints.AUTH, {
     data: {
-      attributes: 
-        values,
+      attributes: values,
     },
   });
 
   return response;
 };
+
 export const getProfile = async () => {
   const response = await apiClient.get(endpoints.PROFILE);
   return response;
