@@ -1,14 +1,67 @@
 "use client";
+import { useRegisterMutation } from "@/api/actions/auth";
+import useAuth from "@/auth/useAuth";
 import Checkbox from "@/components/form/input/Checkbox";
 import Input from "@/components/form/input/InputField";
 import Label from "@/components/form/Label";
 import { ChevronLeftIcon, EyeCloseIcon, EyeIcon } from "@/icons";
+import { signUpValidation } from "@/utils/validationSchema";
+import { useFormik } from "formik";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
+import Toast from "../common/Toast";
+import Button from "../ui/button/Button";
 
 export default function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
-  const [isChecked, setIsChecked] = useState(false);
+   const router = useRouter();
+  const { signUp } = useAuth();
+  const { mutateAsync, } = useRegisterMutation();
+  const {
+    handleSubmit,
+    values,
+    handleChange,
+    handleBlur,
+    errors,
+    touched,
+
+  } = useFormik({
+    enableReinitialize: false,
+    initialValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      password: "",
+      termsAndCondition: false,
+    },
+    validationSchema: signUpValidation,
+    onSubmit: async (values) => {
+      await mutateAsync({
+        values
+      })
+        .then((response) => {
+          if (response?.status === 201) {
+            Toast({
+              type: "success",
+              message: "Registration successful!",
+            });
+            signUp(response?.data);
+            router.push("/signin");
+
+          }
+        })
+        .catch((error) => {
+          Toast({
+            type: "error",
+            message:
+              error?.response?.data?.message ||
+              error?.response?.data?.error?.[0]?.title,
+          });
+        });
+    },
+  });
+
   return (
     <div className="flex flex-col flex-1 lg:w-1/2 w-full overflow-y-auto no-scrollbar">
       <div className="w-full max-w-md sm:pt-10 mx-auto mb-5">
@@ -93,9 +146,14 @@ export default function SignUpForm() {
                     </Label>
                     <Input
                       type="text"
-                      id="fname"
-                      name="fname"
+                      name="firstName"
                       placeholder="Enter your first name"
+                      id="firstName"
+                      value={values.firstName}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.firstName && errors.firstName}
+
                     />
                   </div>
                   {/* <!-- Last Name --> */}
@@ -105,9 +163,13 @@ export default function SignUpForm() {
                     </Label>
                     <Input
                       type="text"
-                      id="lname"
-                      name="lname"
+                      name="lastName"
                       placeholder="Enter your last name"
+                      id="lastName"
+                      value={values.lastName}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.lastName && errors.lastName}
                     />
                   </div>
                 </div>
@@ -118,9 +180,13 @@ export default function SignUpForm() {
                   </Label>
                   <Input
                     type="email"
-                    id="email"
                     name="email"
                     placeholder="Enter your email"
+                    id="email"
+                    value={values.email}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    error={touched.email && errors.email}
                   />
                 </div>
                 {/* <!-- Password --> */}
@@ -130,8 +196,14 @@ export default function SignUpForm() {
                   </Label>
                   <div className="relative">
                     <Input
-                      placeholder="Enter your password"
                       type={showPassword ? "text" : "password"}
+                      name="password"
+                      placeholder="Enter your password"
+                      id="password"
+                      value={values.password}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.password && errors.password}
                     />
                     <span
                       onClick={() => setShowPassword(!showPassword)}
@@ -146,13 +218,18 @@ export default function SignUpForm() {
                   </div>
                 </div>
                 {/* <!-- Checkbox --> */}
-                <div className="flex items-center gap-3">
-                  <Checkbox
+                <div className="flex items-center gap-3 mb-5">
+                <Checkbox
+                    id="checkbox"
+                    name="termsAndCondition"
                     className="w-5 h-5"
-                    checked={isChecked}
-                    onChange={setIsChecked}
-                  />
-                  <p className="inline-block font-normal text-gray-500 dark:text-gray-400">
+                    value={values.termsAndCondition}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    error={touched.termsAndCondition && errors.termsAndCondition}
+                    />
+
+                  <p className="inline-block font-normal text-gray-500 dark:text-gray-400 ">
                     By creating an account means you agree to the{" "}
                     <span className="text-gray-800 dark:text-white/90">
                       Terms and Conditions,
@@ -165,9 +242,9 @@ export default function SignUpForm() {
                 </div>
                 {/* <!-- Button --> */}
                 <div>
-                  <button className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
+                  <Button onClick={handleSubmit} className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
                     Sign Up
-                  </button>
+                  </Button>
                 </div>
               </div>
             </form>
