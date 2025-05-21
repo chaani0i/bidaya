@@ -1,7 +1,7 @@
 "use client";
 import { useLoginMutation } from "@/api/actions/auth";
 import useAuth from "@/auth/useAuth";
-import Checkbox from "@/components/form/input/Checkbox";
+// import Checkbox from "@/components/form/input/Checkbox";
 import Input from "@/components/form/input/InputField";
 import Label from "@/components/form/Label";
 import Button from "@/components/ui/button/Button";
@@ -15,7 +15,7 @@ import { useFormik } from "formik";
 import Toast from "../common/Toast";
 export default function SignInForm() {
   const [showPassword, setShowPassword] = useState(false);
-  const [isChecked, setIsChecked] = useState(false);
+  // const [isChecked, setIsChecked] = useState(false);
   const router = useRouter();
   const { logIn } = useAuth();
   const { mutateAsync } = useLoginMutation();
@@ -181,10 +181,10 @@ export default function SignInForm() {
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <Checkbox checked={isChecked} onChange={setIsChecked} />
+                    {/* <Checkbox checked={isChecked} onChange={setIsChecked} />
                     <span className="block font-normal text-gray-700 text-theme-sm dark:text-gray-400">
                       Keep me logged in
-                    </span>
+                    </span> */}
                   </div>
                   <Link
                     href="/reset-password"
