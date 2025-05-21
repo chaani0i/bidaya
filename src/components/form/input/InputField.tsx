@@ -8,7 +8,7 @@ interface InputProps {
   value?: string;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void;
-  error?: string | false;
+  error?: string | false|boolean;
   className?: string;
   hint?: string;
   min?: string;

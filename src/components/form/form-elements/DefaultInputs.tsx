@@ -22,11 +22,11 @@ export default function DefaultInputs() {
       <div className="space-y-6">
         <div>
           <Label>Input</Label>
-          <Input type="text" />
+          <Input type="text" name='' />
         </div>
         <div>
           <Label>Input with Placeholder</Label>
-          <Input type="text" placeholder="info@gmail.com" />
+          <Input type="text" name='' placeholder="info@gmail.com" />
         </div>
         <div>
           <Label>Select Input</Label>
@@ -46,6 +46,7 @@ export default function DefaultInputs() {
           <Label>Password Input</Label>
           <div className="relative">
             <Input
+              name=''
               type={showPassword ? "text" : "password"}
               placeholder="Enter your password"
             />
@@ -92,6 +93,7 @@ export default function DefaultInputs() {
           <Label htmlFor="tm">Input with Payment</Label>
           <div className="relative">
             <Input
+              name=''
               type="text"
               placeholder="Card number"
               className="pl-[62px]"

@@ -31,6 +31,7 @@ export default function InputStates() {
         <div>
           <Label>Email</Label>
           <Input
+            name=""
             type="email"
             defaultValue={email}
             error={error}
@@ -44,6 +45,7 @@ export default function InputStates() {
         <div>
           <Label>Email</Label>
           <Input
+            name=""
             type="email"
             defaultValue={email}
             success={!error}
@@ -57,6 +59,7 @@ export default function InputStates() {
         <div>
           <Label>Email</Label>
           <Input
+            name=""
             type="text"
             defaultValue="disabled@example.com"
             disabled={true}

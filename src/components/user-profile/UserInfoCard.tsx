@@ -6,10 +6,22 @@ import Button from "../ui/button/Button";
 import Input from "../form/input/InputField";
 import Label from "../form/Label";
 import useAuth from "@/auth/useAuth";
+ 
+type UserAttributes = {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  phone?: string;
+  bio?: string;
+};
+
+type User = {
+  attributes?: UserAttributes;
+};
 
 export default function UserInfoCard() {
   const { isOpen, openModal, closeModal } = useModal();
-  const { user } = useAuth()
+  const { user } = useAuth() as { user: User | null };
   const handleSave = () => {
     // Handle save logic here
     console.log("Saving changes...");
@@ -114,7 +126,7 @@ export default function UserInfoCard() {
                 <div className="grid grid-cols-1 gap-x-6 gap-y-5 lg:grid-cols-2">
                   <div>
                     <Label>Facebook</Label>
-                    <Input
+                    <Input name="" 
                       type="text"
                       defaultValue="https://www.facebook.com/PimjoHQ"
                     />
@@ -122,12 +134,12 @@ export default function UserInfoCard() {
 
                   <div>
                     <Label>X.com</Label>
-                    <Input type="text" defaultValue="https://x.com/PimjoHQ" />
+                    <Input  name="" type="text" defaultValue="https://x.com/PimjoHQ" />
                   </div>
 
                   <div>
                     <Label>Linkedin</Label>
-                    <Input
+                    <Input name="" 
                       type="text"
                       defaultValue="https://www.linkedin.com/company/pimjo"
                     />
@@ -135,7 +147,7 @@ export default function UserInfoCard() {
 
                   <div>
                     <Label>Instagram</Label>
-                    <Input
+                    <Input name="" 
                       type="text"
                       defaultValue="https://instagram.com/PimjoHQ"
                     />
@@ -150,27 +162,27 @@ export default function UserInfoCard() {
                 <div className="grid grid-cols-1 gap-x-6 gap-y-5 lg:grid-cols-2">
                   <div className="col-span-2 lg:col-span-1">
                     <Label>First Name</Label>
-                    <Input type="text" defaultValue="Musharof" />
+                    <Input name=""  type="text" defaultValue="Musharof" />
                   </div>
 
                   <div className="col-span-2 lg:col-span-1">
                     <Label>Last Name</Label>
-                    <Input type="text" defaultValue="Chowdhury" />
+                    <Input name=""  type="text" defaultValue="Chowdhury" />
                   </div>
 
                   <div className="col-span-2 lg:col-span-1">
                     <Label>Email Address</Label>
-                    <Input type="text" defaultValue="randomuser@pimjo.com" />
+                    <Input name=""  type="text" defaultValue="randomuser@pimjo.com" />
                   </div>
 
                   <div className="col-span-2 lg:col-span-1">
                     <Label>Phone</Label>
-                    <Input type="text" defaultValue="+09 363 398 46" />
+                    <Input name=""  type="text" defaultValue="+09 363 398 46" />
                   </div>
 
                   <div className="col-span-2">
                     <Label>Bio</Label>
-                    <Input type="text" defaultValue="Team Manager" />
+                    <Input name=""  type="text" defaultValue="Team Manager" />
                   </div>
                 </div>
               </div>

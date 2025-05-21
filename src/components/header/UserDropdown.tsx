@@ -5,10 +5,21 @@ import React, { useState } from "react";
 import { Dropdown } from "../ui/dropdown/Dropdown";
 import { DropdownItem } from "../ui/dropdown/DropdownItem";
 import useAuth from "@/auth/useAuth";
+type UserAttributes = {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  phone?: string;
+  bio?: string;
+};
 
+type User = {
+  attributes?: UserAttributes;
+};
 export default function UserDropdown() {
-  const { user,logOut } = useAuth()
-  console.log(user);
+  const { user, logOut } = useAuth() as { user: User | null; logOut: () => void };
+
+  
   const [isOpen, setIsOpen] = useState(false);
 
 function toggleDropdown(e: React.MouseEvent<HTMLButtonElement, MouseEvent>) {

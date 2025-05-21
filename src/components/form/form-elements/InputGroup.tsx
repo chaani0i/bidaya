@@ -23,6 +23,7 @@ export default function InputGroup() {
           <Label>Email</Label>
           <div className="relative">
             <Input
+              name=""
               placeholder="info@gmail.com"
               type="text"
               className="pl-[62px]"
