@@ -2,23 +2,29 @@ import React, { FC } from "react";
 
 interface InputProps {
   type?: "text" | "number" | "email" | "password" | "date" | "time" | string;
-  id?: string;
-  name?: string;
+  
+  name: string;
   placeholder?: string;
-  defaultValue?: string | number;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  id?: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void;
+  error?: string |false;
   className?: string;
+  hint?: string; // Optional hint text
   min?: string;
   max?: string;
   step?: number;
   disabled?: boolean;
   success?: boolean;
-  error?: boolean;
-  hint?: string; // Optional hint text
+  defaultValue?: string | number;
+   
+
 }
 
 const Input: FC<InputProps> = ({
-  type = "text",
+  onBlur,
+  type ,
   id,
   name,
   placeholder,
@@ -29,10 +35,11 @@ const Input: FC<InputProps> = ({
   max,
   step,
   disabled = false,
-  success = false,
-  error = false,
-  hint,
+  success,
+  error  ,
+  value,
 }) => {
+  console.log("errorss>>",error);
   // Determine input styles based on state (disabled, success, error)
   let inputClasses = `h-11 w-full rounded-lg border appearance-none px-4 py-2.5 text-sm shadow-theme-xs placeholder:text-gray-400 focus:outline-hidden focus:ring-3 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30 dark:focus:border-brand-800 ${className}`;
 
@@ -48,10 +55,12 @@ const Input: FC<InputProps> = ({
   }
 
   return (
-    <div className="relative">
+    <div className="relative h-[50px]">
       <input
         type={type}
         id={id}
+        onBlur={onBlur}
+        value={value}
         name={name}
         placeholder={placeholder}
         defaultValue={defaultValue}
@@ -61,10 +70,11 @@ const Input: FC<InputProps> = ({
         step={step}
         disabled={disabled}
         className={inputClasses}
+         
+        
       />
 
-      {/* Optional Hint Text */}
-      {hint && (
+      {error && (
         <p
           className={`mt-1.5 text-xs ${
             error
@@ -74,7 +84,7 @@ const Input: FC<InputProps> = ({
               : "text-gray-500"
           }`}
         >
-          {hint}
+          {error}
         </p>
       )}
     </div>
