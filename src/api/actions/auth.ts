@@ -1,5 +1,6 @@
 import {
     loginUser,
+    postFramework,
     registerUser,
   } from "../services/auth";
   import { useMutation } from "@tanstack/react-query";
@@ -12,5 +13,12 @@ import {
   export const useLoginMutation = () => {
     return useMutation({
       mutationFn: loginUser,
+    });
+  };
+
+
+  export const useAddFrameWork = () => {
+    return useMutation({
+      mutationFn: postFramework,
     });
   };

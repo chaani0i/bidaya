@@ -1,6 +1,4 @@
 "use client";
-import { useRegisterMutation } from "@/api/actions/auth";
-import useAuth from "@/auth/useAuth";
 import Checkbox from "@/components/form/input/Checkbox";
 import Input from "@/components/form/input/InputField";
 import Label from "@/components/form/Label";
@@ -10,14 +8,13 @@ import { useFormik } from "formik";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
-import Toast from "../common/Toast";
+ 
 import Button from "../ui/button/Button";
 
 export default function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
-   const router = useRouter();
-  const { signUp } = useAuth();
-  const { mutateAsync, } = useRegisterMutation();
+  const router = useRouter();
+  
   const {
     handleSubmit,
     values,
@@ -37,28 +34,30 @@ export default function SignUpForm() {
     },
     validationSchema: signUpValidation,
     onSubmit: async (values) => {
-      await mutateAsync({
-        values
-      })
-        .then((response) => {
-          if (response?.status === 201) {
-            Toast({
-              type: "success",
-              message: "Registration successful!",
-            });
-            signUp(response?.data);
-            router.push("/signin");
+      const encoded = encodeURIComponent(JSON.stringify(values));
+  router.push(`/onboarding?values=${encoded}`);
+      // await mutateAsync({
+      //   values
+      // })
+      //   .then((response) => {
+      //     if (response?.status === 201) {
+      //       Toast({
+      //         type: "success",
+      //         message: "Registration successful!",
+      //       });
+            
+      //       signUp(response?.data);
 
-          }
-        })
-        .catch((error) => {
-          Toast({
-            type: "error",
-            message:
-              error?.response?.data?.message ||
-              error?.response?.data?.error?.[0]?.title,
-          });
-        });
+      //     }
+      //   })
+      //   .catch((error) => {
+      //     Toast({
+      //       type: "error",
+      //       message:
+      //         error?.response?.data?.message ||
+      //         error?.response?.data?.error?.[0]?.title,
+      //     });
+      //   });
     },
   });
 

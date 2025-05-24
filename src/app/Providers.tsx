@@ -18,7 +18,7 @@ export default function Providers({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
 
-  const allowedRoutes = ['/signin',"/signup"];
+  const allowedRoutes = ['/signin',"/signup","/onboarding","/framework","add-framework"];
 
   useEffect(() => {
     const token = localStorage.getItem('authToken');
@@ -35,6 +35,7 @@ export default function Providers({ children }: { children: ReactNode }) {
 
       try {
         const result = await getProfile();
+        console.log("this is profie data ",result?.data?.data);
         setUser(result?.data?.data);
       } catch {
         localStorage.removeItem('authToken');
