@@ -6,20 +6,28 @@ interface RegisterUserValues {
   lastName: string;
   email: string;
   password: string;
+  company: string,
+  address: string,
+  phoneNumber:string
 }
 
 interface LoginUserValues {
   email: string;
   password: string;
 }
-export const registerUser = async ({ values }: { values: RegisterUserValues }) => {
+export const registerUser = async ({ combined }: { combined: RegisterUserValues }) => {
+  console.log("valiess of payload",combined);
   const response = await apiClient.post(endpoints.REGISTER, {
     data: {
       attributes: {
-        firstName: values.firstName,
-        lastName: values.lastName,       
-        email: values.email,
-        password: values.password,
+        companyName: combined.company,
+        address: combined.address,
+        phoneNumber:combined.phoneNumber,
+        firstName: combined.firstName,
+        lastName: combined.lastName,       
+        email: combined.email,
+        password: combined.password,
+       
       },
     },
   });
@@ -39,5 +47,15 @@ export const loginUser = async (values: LoginUserValues) => {
 
 export const getProfile = async () => {
   const response = await apiClient.get(endpoints.PROFILE);
+  return response;
+};
+
+export const postFramework = async (values: string) => {
+  const response = await apiClient.post(endpoints.FRAMEWORK, {
+    data: {
+      attributes: values  
+    },
+  });
+
   return response;
 };

@@ -35,3 +35,14 @@ export const passwordValidation = yup.object().shape({
     .email("Please enter valid email")
     .required("Email address is required."),
 });
+export const onboardingValidation = yup.object().shape({
+  company: yup.string().required("Company name is required."),
+  address: yup.string().required("address is required."),
+  phoneNumber: yup.string().required("Phone number is required."),
+});
+export const FramWorkValidation = yup.object().shape({
+  termsAndCondition: yup
+    .bool()
+    .oneOf([true], "Please select atlest one framework")
+    .default(false),
+});
