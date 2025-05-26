@@ -25,16 +25,16 @@ const TeamModal: React.FC<ComponentCardProps> = ({
     const [eventLevel, setEventLevel] = useState("");
 
     const [showInput, setShowInput] = useState(false);
-    const [role, setRole] = useState('');
+    // const [role, setRole] = useState('');
   
     const handleAddRoleClick = () => {
       setShowInput(true);
     };
   
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setRole(e.target.value);
+    // const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    //     setRole(e.target.value);
         
-    };
+    // };
 
     const calendarsEvents = {
         Danger: "danger",
