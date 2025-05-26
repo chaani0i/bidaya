@@ -53,7 +53,7 @@ export default function SelectFrameWork() {
           <form>
             <div className="space-y-6">
             {frameworks?.length > 0 ? (
-  frameworks?.map((fw: any) => (
+  frameworks?.map((fw) => (
     <div className="mb-5" key={fw.id}>
       <Checkbox
         id={`framework-${fw.id}`}
