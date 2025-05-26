@@ -61,13 +61,15 @@ export default function Providers({ children }: { children: ReactNode }) {
   }
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
+   <ThemeProvider>
         <AuthContext.Provider value={{ user, setUser }}>
           <Toaster position="top-right" reverseOrder={false} />
-          <SidebarProvider>{children}</SidebarProvider>
+      <SidebarProvider>
+       <QueryClientProvider client={queryClient}>
+       {children}
+    </QueryClientProvider>
+      </SidebarProvider>
         </AuthContext.Provider>
       </ThemeProvider>
-    </QueryClientProvider>
   );
 }

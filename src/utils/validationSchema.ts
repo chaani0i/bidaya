@@ -41,8 +41,11 @@ export const onboardingValidation = yup.object().shape({
   phoneNumber: yup.string().required("Phone number is required."),
 });
 export const FramWorkValidation = yup.object().shape({
-  termsAndCondition: yup
-    .bool()
-    .oneOf([true], "Please select atlest one framework")
-    .default(false),
+  selectedFrameworks: yup.array()
+    .of(yup.string())
+    .min(1, "Please select at least one framework"),
 });
+export const TeamsValidation = yup.object().shape({
+  name: yup.string().required("Please enter team member"),
+  role:yup.string().required("Please choose or enter role")
+})

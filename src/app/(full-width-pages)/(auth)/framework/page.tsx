@@ -1,4 +1,4 @@
-import FrameWork from "@/components/auth/FrameWork";
+import SelectFrameWork from "@/components/auth/FrameWork";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -6,6 +6,6 @@ export const metadata: Metadata = {
   description: "This is Next.js Onboarding Page TailAdmin Dashboard Template",
 };
 
-export default function SignIn() {
-  return <FrameWork />;
+export default function FrameWorks() {
+  return <SelectFrameWork />;
 }

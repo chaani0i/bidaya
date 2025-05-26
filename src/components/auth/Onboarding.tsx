@@ -21,7 +21,7 @@ export default function Onboarding() {
     if (valuesParam) {
       try {
           valuesdata = JSON.parse(decodeURIComponent(valuesParam));
-          console.log("values data",valuesdata);
+           
       } catch (error) {
         console.error('Failed to parse values:', error);
       }

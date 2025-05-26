@@ -2,5 +2,6 @@ export default Object.freeze({
   AUTH: "/auth",
   REGISTER: "/register",
   PROFILE: "/profile",
-  FRAMEWORK: '/framework'
+  FRAMEWORK: '/framework',
+  TEAMS:'/teams'
 })
