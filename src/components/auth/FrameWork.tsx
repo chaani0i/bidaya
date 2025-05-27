@@ -1,15 +1,20 @@
 "use client"
 import Checkbox from "@/components/form/input/Checkbox";
-import { useFrameworkQuery } from "@/api/actions/framework";
+import { useFrameworkQuery ,useUserFrameWork} from "@/api/actions/framework";
 import Button from "@/components/ui/button/Button";
 import { FramWorkValidation } from "@/utils/validationSchema";
 import { useRouter } from "next/navigation";
 import { useFormik } from "formik";
+import Toast from "../common/Toast";
+import useAuth from "@/auth/useAuth";
 
 export default function SelectFrameWork() {
-  const router = useRouter();
-  const { data ,} = useFrameworkQuery();
-
+    const router = useRouter();
+    const { user } = useAuth();
+    const { data } = useFrameworkQuery();
+     const { mutateAsync } = useUserFrameWork();
+     const id=user?.id
+console.log("this is my id",id);
   const {
     handleSubmit,
     values,
@@ -23,9 +28,34 @@ export default function SelectFrameWork() {
       selectedFrameworks: [] as string[],
     },
     validationSchema: FramWorkValidation,
-    onSubmit: async () => {
-      console.log("Selected Frameworks:", values?.selectedFrameworks);
-      router.push("/");
+      onSubmit: async () => {  
+        const payload = {
+            data: {
+              attributes: {
+                user: id, // user's ID
+                frameworks: values.selectedFrameworks, // selected framework IDs
+              }
+            }
+          };
+        
+          console.log("Payload to send:", payload);
+          try {
+            const response = await mutateAsync(payload); // ✅ pass payload here
+            if (response?.status === 200) {
+              Toast({
+                type: "success",
+                message: "Frameworks saved successfully!",
+              });
+              router.push("/");
+            }
+          } catch (error) {
+            Toast({
+              type: error,
+              message: "Something went wrong while saving frameworks",
+            });
+          }
+      
+      
     },
   });
 

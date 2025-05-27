@@ -3,5 +3,7 @@ export default Object.freeze({
   REGISTER: "/register",
   PROFILE: "/profile",
   FRAMEWORK: '/framework',
-  TEAMS:'/teams'
+  TEAMS: '/teams',
+  USERFRAMEWORK: '/userframework',
+  FRAMEWORKERCENT:'/frameworkpercent'
 })
