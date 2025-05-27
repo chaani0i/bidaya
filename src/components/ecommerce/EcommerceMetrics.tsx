@@ -6,7 +6,6 @@ import { useUserFrameworkQuery } from "@/api/actions/framework";
 import useAuth from "@/auth/useAuth";
 export const EcommerceMetrics = () => {
   const { user } = useAuth();
-  const id=user?.id
  const router = useRouter();
   console.log("selected framework", useUserFrameworkQuery);
   const { data } = useUserFrameworkQuery(user?.id);
