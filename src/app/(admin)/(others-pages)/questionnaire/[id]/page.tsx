@@ -1,8 +1,9 @@
 "use client";
 import { useParams } from "next/navigation";
-import { useFrameworkById,useFrameworkOptionById } from "@/api/actions/framework";
+import { useFrameworkById,useFrameworkOptionById,useFrameWorkPercentage } from "@/api/actions/framework";
 import Toast from "@/components/common/Toast";
-
+import useAuth from "@/auth/useAuth";
+import { useRouter } from "next/navigation";
 const Skeleton = () => (
   <div className="bg-white border border-gray-200 rounded-xl shadow-md p-6 animate-pulse">
     <div className="space-y-4">
@@ -16,18 +17,35 @@ const Skeleton = () => (
 
 export default function DashboardPage() {
   const { id } = useParams();
-
+  const { user } = useAuth();
   const { data, isLoading, refetch } = useFrameworkById(id);
-     const { mutateAsync } = useFrameworkOptionById();
-
+   const router = useRouter();
   const framework = data?.data?.data;
+  const { mutateAsync: submitOptionAsync } = useFrameworkOptionById();
+  const { mutateAsync: submitPercentageAsync } = useFrameWorkPercentage();
+
+  const submitPercentage = async () => {
+    await submitPercentageAsync({frameworkId: id, userId:user?.id})
+      .then((res) => {
+        Toast({
+          type: "success",
+          message: "Framework submited successfully!",
+        });
+        router.push("/");
+        refetch()
+      })
+      .catch((err) => {
+    console.log(err);
+      
+    })
+}
 
   const handleOptionClick = async (opt) => {
     
     try {
       console.log("opt id ", opt);
     
-      const response = await mutateAsync({ id: opt?.Id });
+      const response = await submitOptionAsync({ id: opt?.Id });
   
       if (response?.status === 200) {
         Toast({
@@ -121,6 +139,9 @@ const isDisabled = hasAnswered;
           </div>
         </div>
       )}
+      <div className="flex justify-end ">
+       <button onClick={submitPercentage}>Submit</button>
+      </div>
       </div>
   );
 }

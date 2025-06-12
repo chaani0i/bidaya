@@ -3,7 +3,9 @@ import {
     selectedUserFrameWork,
     getSelectedUserFrameWork,
     getFrameWorkById,
-    patchFrameWorkOptionById
+    patchFrameWorkOptionById,
+    postFrameWorkPercentage,
+    getFrameWorkPercentage
   } from "../services/framework";
   import { useMutation, useQuery} from "@tanstack/react-query";
  
@@ -44,6 +46,14 @@ export const useFrameworkById = (id) => {
 
 export const useFrameWorkPercentage  = () => {
   return useMutation({
-    mutationFn: selectedUserFrameWork,
+    mutationFn: postFrameWorkPercentage,
   });
 };
+
+export const useFrameworkPercentageQuery = (userId, frameworkId) =>
+  
+  useQuery({
+    queryKey: ["framework-percentage", userId, frameworkId],
+    queryFn: () => getFrameWorkPercentage(userId, frameworkId),
+    // enabled: !!userId && !!frameworkId, // prevents firing on undefined
+  });

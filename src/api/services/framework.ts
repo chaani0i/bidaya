@@ -46,10 +46,17 @@ export const patchFrameWorkOptionById = async ({id}) => {
   return response;
 };
  
-export const postFrameWorkPercentage = async ({id,}) => {
-  const response = await apiClient.post(`${endpoints.FRAMEWORKERCENT}/${id}`, {
-       
+export const postFrameWorkPercentage = async ({ frameworkId, userId }) => {
+  console.log("framework,userid:",frameworkId, userId );
+  const response = await apiClient.post(`${endpoints.FRAMEWORKERCENT}`, {
+    userId: userId,
+    frameworkId:frameworkId
     });
 
+  return response;
+};
+export const getFrameWorkPercentage = async (userId,frameworkId) => {
+  console.log("framework id an userid::>",userId,frameworkId);
+  const response = await apiClient.get(`${endpoints.FRAMEWORKERCENT}/${userId}/${frameworkId}`);
   return response;
 };
