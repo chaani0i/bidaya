@@ -26,7 +26,7 @@ export default function DashboardPage() {
 
   const submitPercentage = async () => {
     await submitPercentageAsync({frameworkId: id, userId:user?.id})
-      .then((res) => {
+      .then(() => {
         Toast({
           type: "success",
           message: "Framework submited successfully!",

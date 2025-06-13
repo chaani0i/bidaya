@@ -2,27 +2,18 @@
 import React from "react";
 import Badge from "../ui/badge/Badge";
 import { useRouter } from "next/navigation";
-import { useUserFrameworkQuery,useFrameworkPercentageQuery } from "@/api/actions/framework";
+import { useUserFrameworkQuery} from "@/api/actions/framework";
 import useAuth from "@/auth/useAuth";
 export const EcommerceMetrics = () => {
   const { user } = useAuth();
  const router = useRouter();
   console.log("selected framework", useUserFrameworkQuery);
   const { data } = useUserFrameworkQuery(user?.id);
-  console.log("userid???",user?.id);
-  const {
-    data: percentageData,
-    isLoading: isPercentageLoading,
-  } = useFrameworkPercentageQuery(
-    user?.id,
-    data?.data?.map((framework) => framework?.id) || []
-  );
-  
   
   
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
-      {/* <!-- Metric Item Start --> */}
+     
       {data?.data?.map((framework) => (
   <div
     key={framework._id}
@@ -30,13 +21,14 @@ export const EcommerceMetrics = () => {
   >
     <p className="text-gray-800 text-nowrap dark:text-white/90">
       {framework.name}
-    </p>
+          </p>
+          <span className="text-sm text-gray-500 text-nowrap dark:text-gray-400">
+          Completion Percentage {framework?.percentage} %
+        </span>
 
     <div className="flex items-end justify-between mt-5">
       <div>
-        <span className="text-sm text-gray-500 text-nowrap dark:text-gray-400">
-          Completion Percentage {percentageData?.data?.percentage??0} %
-        </span>
+        
         <h4 className="mt-2 font-bold text-gray-800 dark:text-white/90">
           Total Questions {framework?.questionnaires?.length ?? 0}
         </h4>
