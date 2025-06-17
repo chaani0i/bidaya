@@ -53,15 +53,15 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
     }
   };
 
-  const handlePhoneNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const input = e.target.value;
+  // const handlePhoneNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   const input = e.target.value;
 
-    if (onChange) {
-      onChange(input);
-    }
-  };
+  //   if (onChange) {
+  //     onChange(input);
+  //   }
+  // };
 
-  const selectedCode = countryCodes[selectedCountry];
+  // const selectedCode = countryCodes[selectedCountry];
 
   return (
     <div className="relative flex">
