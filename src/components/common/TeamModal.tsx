@@ -6,6 +6,7 @@ import { useTeamsMutation } from "@/api/actions/teams";
 import { useFormik } from "formik";
 import Toast from "./Toast";
 import { TeamsValidation } from "@/utils/validationSchema";
+import useAuth from "@/auth/useAuth";
 
 interface ComponentCardProps {
   title: string;
@@ -23,7 +24,7 @@ const TeamModal: React.FC<ComponentCardProps> = ({
   const { isOpen, openModal, closeModal } = useModal();
   const [showInput, setShowInput] = useState(false);
   const { mutateAsync } = useTeamsMutation();
-
+  const { user } = useAuth();
   const {
     handleSubmit,
     values,
@@ -38,9 +39,9 @@ const TeamModal: React.FC<ComponentCardProps> = ({
     },
     validationSchema: TeamsValidation,
       onSubmit: async (values) => {
-        console.log("values of",values);
-      try {
-        const response = await mutateAsync(values);
+      
+        try {
+          const response = await mutateAsync({values,user: user.id});
         if (response?.status === 201) {
           Toast({
             type: "success",

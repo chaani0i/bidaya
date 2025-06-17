@@ -3,7 +3,7 @@ import {
     selectedUserFrameWork,
     getSelectedUserFrameWork,
     getFrameWorkById,
-    patchFrameWorkOptionById,
+    postFrameWorkQuestionAndOptionById,
     postFrameWorkPercentage,
     getFrameWorkPercentage
   } from "../services/framework";
@@ -31,16 +31,15 @@ export const useUserFrameworkQuery = (id) => {
     });
 };
 export const useFrameworkOptionById = () => {
-  
 return useMutation({
-  mutationFn: patchFrameWorkOptionById,
+  mutationFn: postFrameWorkQuestionAndOptionById,
    
 });
 };
-export const useFrameworkById = (id) => {
+export const useFrameworkById = ({ id, userId }) => {
   return useQuery({
     queryKey: ["getFrameWorkById"],
-    queryFn: ()=>getFrameWorkById(id),
+    queryFn: () => getFrameWorkById({ id, userId }),
   });
 };
 
@@ -51,9 +50,7 @@ export const useFrameWorkPercentage  = () => {
 };
 
 export const useFrameworkPercentageQuery = (userId, frameworkId) =>
-  
   useQuery({
     queryKey: ["framework-percentage", userId, frameworkId],
-    queryFn: () => getFrameWorkPercentage(userId, frameworkId),
-    // enabled: !!userId && !!frameworkId, // prevents firing on undefined
+    queryFn: () => getFrameWorkPercentage(userId, frameworkId)
   });

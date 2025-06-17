@@ -4,6 +4,7 @@ import { useFrameworkById,useFrameworkOptionById,useFrameWorkPercentage } from "
 import Toast from "@/components/common/Toast";
 import useAuth from "@/auth/useAuth";
 import { useRouter } from "next/navigation";
+import Button from "@/components/ui/button/Button";
 const Skeleton = () => (
   <div className="bg-white border border-gray-200 rounded-xl shadow-md p-6 animate-pulse">
     <div className="space-y-4">
@@ -18,12 +19,13 @@ const Skeleton = () => (
 export default function DashboardPage() {
   const { id } = useParams();
   const { user } = useAuth();
-  const { data, isLoading, refetch } = useFrameworkById(id);
-   const router = useRouter();
+  const { data, isLoading, refetch } = useFrameworkById({ id, userId: user?.id });
+  const router = useRouter();
+  
   const framework = data?.data?.data;
   const { mutateAsync: submitOptionAsync } = useFrameworkOptionById();
   const { mutateAsync: submitPercentageAsync } = useFrameWorkPercentage();
-
+ 
   const submitPercentage = async () => {
     await submitPercentageAsync({frameworkId: id, userId:user?.id})
       .then(() => {
@@ -40,12 +42,16 @@ export default function DashboardPage() {
     })
 }
 
-  const handleOptionClick = async (opt) => {
+  const handleOptionClick = async ({ opt, q }) => {
     
-    try {
-      console.log("opt id ", opt);
-    
-      const response = await submitOptionAsync({ id: opt?.Id });
+    try {      
+      const response = await submitOptionAsync({
+        userId: user?.id,
+        frameworkId: id,
+        response: [{ question: q, answer: opt._id }],
+      });
+     
+      
   
       if (response?.status === 200) {
         Toast({
@@ -79,13 +85,13 @@ export default function DashboardPage() {
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold text-gray-800">
                 {framework?.attributes?.name}
-              </h2>
-
-              
+              </h2>             
             </div>
 
-            {framework?.attributes?.questionnaires?.map((q, qIndex) => {
-  const hasAnswered = q.options?.some((opt) => opt.answer); // check if any option answered
+              {
+                framework?.attributes?.questionnaires?.map((q, qIndex) => {
+             
+  const hasAnswered = q.options?.some((opt) => opt.answer);  
 
   return (
     <div key={qIndex} className="mb-6">
@@ -99,12 +105,12 @@ const isDisabled = hasAnswered;
           return (
             <li
               onClick={() => {
-                if (!isDisabled) handleOptionClick(opt);
+               handleOptionClick({ opt, q: q._id });
               }}
               key={optIndex}
               className={`flex justify-between items-center border p-4 rounded-md transition ${
                 isDisabled
-                  ? "bg-gray-100 cursor-not-allowed opacity-60"
+                  ? "bg-gray-50 hover:bg-gray-100"
                   : "bg-gray-50 hover:bg-gray-100"
               }`}
             >
@@ -139,8 +145,8 @@ const isDisabled = hasAnswered;
           </div>
         </div>
       )}
-      <div className="flex justify-end ">
-       <button onClick={submitPercentage}>Submit</button>
+      <div className="flex justify-end mt-2">
+       <Button onClick={submitPercentage}>Submit</Button>
       </div>
       </div>
   );

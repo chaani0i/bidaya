@@ -14,9 +14,9 @@ export const useTeamsMutation = () => {
     });
 };
 
-export const useTeamsQuery = () => {
+export const useTeamsQuery = (userId) => {
     return useQuery({
       queryKey: ["getTeamsMember"],
-      queryFn: getTeamsMember,
+      queryFn: () => getTeamsMember(userId),
     });
   };

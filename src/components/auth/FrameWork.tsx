@@ -14,7 +14,7 @@ export default function SelectFrameWork() {
     const { data } = useFrameworkQuery();
      const { mutateAsync } = useUserFrameWork();
      const id=user?.id
-console.log("this is my id",id);
+ 
   const {
     handleSubmit,
     values,
@@ -38,7 +38,7 @@ console.log("this is my id",id);
             }
           };
         
-          console.log("Payload to send:", payload);
+          
           try {
             const response = await mutateAsync(payload); // ✅ pass payload here
             if (response?.status === 200) {

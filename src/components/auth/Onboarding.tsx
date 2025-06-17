@@ -13,11 +13,17 @@ import { useRouter ,useSearchParams} from "next/navigation";
  
 import { useFormik } from "formik";
 import Toast from "../common/Toast";
+import PhoneInput from "../form/group-input/PhoneInput";
 export default function Onboarding() {
     const searchParams = useSearchParams();
     const valuesParam = searchParams.get('values');
     let valuesdata = {};
-  
+    const countries = [
+        { code: "US", label: "+1" },
+        { code: "GB", label: "+44" },
+        { code: "CA", label: "+1" },
+        { code: "AU", label: "+61" },
+      ];
     if (valuesParam) {
       try {
           valuesdata = JSON.parse(decodeURIComponent(valuesParam));
@@ -46,10 +52,10 @@ export default function Onboarding() {
         },
         validationSchema: onboardingValidation,
         onSubmit: async (values) => {
-            console.log("values>>comp", values);
+            
             const combined = {...valuesdata,...values };
 
-            console.log("combiend values>>>>", combined);
+            
            
            await mutateAsync({
             combined
@@ -68,7 +74,7 @@ export default function Onboarding() {
           }
         })
                .catch((error) => {
-            console.log("error of",error);
+           
           Toast({
             type: "error",
             message:
@@ -111,7 +117,6 @@ export default function Onboarding() {
                                         id="company"
                                         onBlur={handleBlur}
                                         onChange={handleChange}
-
                                         value={values?.company}
                                         error={touched?.company && errors?.company}
 
@@ -143,10 +148,11 @@ export default function Onboarding() {
                                         Phone Number <span className="text-error-500">*</span>{" "}
                                     </Label>
                                     
-                                        <Input
-                                            placeholder="Enter your phone number"
+                                        <PhoneInput
+                                            selectPosition="start"
+                                            countries={countries}
+                                            placeholder="+1 (555) 000-0000"
                                             name="phoneNumber"
-                                            type="tel"
                                             id="phoneNumber"
                                             onBlur={handleBlur}
                                             onChange={handleChange}

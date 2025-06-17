@@ -10,13 +10,16 @@ export const getFrameWork = async () => {
   const response = await apiClient.get(endpoints.FRAMEWORK);
   return response;
 };
-export const getFrameWorkById = async (id) => {
-  const response = await apiClient.get(`${endpoints.FRAMEWORK}/${id}`);
+export const getFrameWorkById = async ({ id, userId }) => {
+ 
+  const response = await apiClient.get(`${endpoints.FRAMEWORK}/${id}`, {
+    params: { userId: userId },
+  });
   return response;
 };
+
  
 export const selectedUserFrameWork = async (values: UserFrameWorkValues) => {
-    console.log("this services id",values?.data.attributes.user,"this is sevice frameworkarry",values?.data.attributes.frameworks);
     const response = await apiClient.post(endpoints.USERFRAMEWORK, {
         data: {
           attributes: {
@@ -33,21 +36,7 @@ export const getSelectedUserFrameWork = async (id) => {
     const response = await apiClient.get(`${endpoints.USERFRAMEWORK}/${id}`);
     return response;
 };
- 
-export const patchFrameWorkOptionById = async ({id}) => {
-  const response = await apiClient.patch(`${endpoints.FRAMEWORK}/${id}`, {
-      data: {
-        attributes: {
-           answer: true
-        },
-      },
-    });
-
-  return response;
-};
- 
 export const postFrameWorkPercentage = async ({ frameworkId, userId }) => {
-  console.log("framework,userid:",frameworkId, userId );
   const response = await apiClient.post(`${endpoints.FRAMEWORKERCENT}`, {
     userId: userId,
     frameworkId:frameworkId
@@ -56,7 +45,13 @@ export const postFrameWorkPercentage = async ({ frameworkId, userId }) => {
   return response;
 };
 export const getFrameWorkPercentage = async (userId,frameworkId) => {
-  console.log("framework id an userid::>",userId,frameworkId);
-  const response = await apiClient.get(`${endpoints.FRAMEWORKERCENT}/${userId}/${frameworkId}`);
+   
+  const response = await apiClient.get(`${endpoints.FRAMEWORK}/${frameworkId}`);
+  return response;
+};
+export const postFrameWorkQuestionAndOptionById = async (values) => {
+  const response = await apiClient.post(`${endpoints.FRAMEWORK}/${values?.frameworkId}`, {  
+          values: values,        
+    });
   return response;
 };

@@ -4,10 +4,11 @@ import Badge from "../ui/badge/Badge";
 import { useRouter } from "next/navigation";
 import { useUserFrameworkQuery} from "@/api/actions/framework";
 import useAuth from "@/auth/useAuth";
+import Button from "../ui/button/Button";
 export const EcommerceMetrics = () => {
   const { user } = useAuth();
  const router = useRouter();
-  console.log("selected framework", useUserFrameworkQuery);
+  
   const { data } = useUserFrameworkQuery(user?.id);
   
   
@@ -34,7 +35,7 @@ export const EcommerceMetrics = () => {
         </h4>
       </div>
       <Badge color="success">
-        <button onClick={()=>router.push(`/questionnaire/${framework._id}`)}>Start</button>
+        <Button  onClick={()=>router.push(`/questionnaire/${framework._id}`)}>Start</Button>
       </Badge>
     </div>
   </div>

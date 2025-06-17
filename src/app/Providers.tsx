@@ -35,7 +35,7 @@ export default function Providers({ children }: { children: ReactNode }) {
 
       try {
         const result = await getProfile();
-        console.log("this is profie data ",result?.data?.data);
+      
         setUser(result?.data?.data);
       } catch {
         localStorage.removeItem('authToken');

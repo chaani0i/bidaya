@@ -9,21 +9,11 @@ import {
 } from "../ui/table";
 import { useTeamsQuery } from "@/api/actions/teams";
 import Badge from "../ui/badge/Badge";
- 
-
- 
-
-// Define the table data using the interface
- 
-
+import useAuth from "@/auth/useAuth";
 export default function BasicTableOne() {
-
-  const { data  } = useTeamsQuery();
-
-  
-  
-   
-  
+  const { user } = useAuth();
+  const { data } = useTeamsQuery(user?.id);
+  console.log("this is teams members",data);
   return (
     <div className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-white/[0.05] dark:bg-white/[0.03]">
       <div className="max-w-full overflow-x-auto">
