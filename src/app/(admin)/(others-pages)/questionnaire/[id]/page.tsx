@@ -25,7 +25,6 @@ export default function DashboardPage() {
   const framework = data?.data?.data;
   const { mutateAsync: submitOptionAsync } = useFrameworkOptionById();
   const { mutateAsync: submitPercentageAsync } = useFrameWorkPercentage();
- 
   const submitPercentage = async () => {
     await submitPercentageAsync({frameworkId: id, userId:user?.id})
       .then(() => {
@@ -50,9 +49,7 @@ export default function DashboardPage() {
         frameworkId: id,
         response: [{ question: q, answer: opt._id }],
       });
-     
-      
-  
+    
       if (response?.status === 200) {
         Toast({
           type: "success",
@@ -69,6 +66,7 @@ export default function DashboardPage() {
       });
     }
   };
+
   
 
   return (
@@ -100,17 +98,17 @@ export default function DashboardPage() {
       </h3>
       <ul className="space-y-3">
         {q.options?.map((opt, optIndex) => {
-const isDisabled = hasAnswered;
+const isDisabled = hasAnswered && framework?.attributes?.isSubmitted;
 
           return (
             <li
               onClick={() => {
-               handleOptionClick({ opt, q: q._id });
+               if(!isDisabled) handleOptionClick({ opt, q: q._id });
               }}
               key={optIndex}
               className={`flex justify-between items-center border p-4 rounded-md transition ${
                 isDisabled
-                  ? "bg-gray-50 hover:bg-gray-100"
+                  ? "bg-gray-50opacity-50 cursor-not-allowed"
                   : "bg-gray-50 hover:bg-gray-100"
               }`}
             >
@@ -145,9 +143,10 @@ const isDisabled = hasAnswered;
           </div>
         </div>
       )}
-      <div className="flex justify-end mt-2">
-       <Button onClick={submitPercentage}>Submit</Button>
-      </div>
+      {!(framework?.attributes?.isSubmitted) &&
+        <div className="flex justify-end mt-2">
+          <Button onClick={submitPercentage}>Submit</Button>
+        </div>}
       </div>
   );
 }
