@@ -9,6 +9,7 @@ import { Toaster } from 'react-hot-toast';
 import { useRouter, usePathname } from 'next/navigation';
 import { getProfile } from '@/api/services/auth';
 import Loader from '@/components/common/Loader';
+import { SignUpProvider } from './SignUpContext';
 
 export default function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
@@ -65,9 +66,11 @@ export default function Providers({ children }: { children: ReactNode }) {
         <AuthContext.Provider value={{ user, setUser }}>
           <Toaster position="top-right" reverseOrder={false} />
       <SidebarProvider>
+            <SignUpProvider>
        <QueryClientProvider client={queryClient}>
        {children}
     </QueryClientProvider>
+    </SignUpProvider>
       </SidebarProvider>
         </AuthContext.Provider>
       </ThemeProvider>

@@ -10,9 +10,13 @@ import { useRouter } from "next/navigation";
 import React, { useState } from "react";
  
 import Button from "../ui/button/Button";
+import { useSignUp } from "@/app/SignUpContext";
 
 export default function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
+    const { setSignUpData } = useSignUp(); 
+    
+
   const router = useRouter();
   
   const {
@@ -34,44 +38,13 @@ export default function SignUpForm() {
     },
     validationSchema: signUpValidation,
     onSubmit: async (values) => {
-      const encoded = encodeURIComponent(JSON.stringify(values));
-  router.push(`/onboarding?values=${encoded}`);
-      // await mutateAsync({
-      //   values
-      // })
-      //   .then((response) => {
-      //     if (response?.status === 201) {
-      //       Toast({
-      //         type: "success",
-      //         message: "Registration successful!",
-      //       });
-            
-      //       signUp(response?.data);
-
-      //     }
-      //   })
-      //   .catch((error) => {
-      //     Toast({
-      //       type: "error",
-      //       message:
-      //         error?.response?.data?.message ||
-      //         error?.response?.data?.error?.[0]?.title,
-      //     });
-      //   });
+      setSignUpData(values); 
+      router.push("/onboarding"); 
     },
   });
 
   return (
     <div className="flex flex-col flex-1 lg:w-1/2 w-full overflow-y-auto no-scrollbar">
-      {/* <div className="w-full max-w-md sm:pt-10 mx-auto mb-5">
-        <Link
-          href="/"
-          className="inline-flex items-center text-sm text-gray-500 transition-colors hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
-        >
-          <ChevronLeftIcon />
-          Back to dashboard
-        </Link>
-      </div> */}
       <div className="flex flex-col justify-center flex-1 w-full max-w-md mx-auto">
         <div>
           <div className="mb-5 sm:mb-8">
@@ -85,7 +58,7 @@ export default function SignUpForm() {
           <div>
             
             
-            <form>
+<form onSubmit={handleSubmit}> 
               <div className="space-y-5">
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   {/* <!-- First Name --> */}
@@ -191,7 +164,7 @@ export default function SignUpForm() {
                 </div>
                 {/* <!-- Button --> */}
                 <div>
-                  <Button onClick={handleSubmit} className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
+                  <Button type="submit" className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
                     Sign Up
                   </Button>
                 </div>

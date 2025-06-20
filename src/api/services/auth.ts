@@ -15,18 +15,17 @@ interface LoginUserValues {
   email: string;
   password: string;
 }
-export const registerUser = async ({ combined }: { combined: RegisterUserValues }) => {
-  console.log("valiess of payload",combined);
+export const registerUser = async ({ combinedValues }: { combinedValues: RegisterUserValues }) => {
   const response = await apiClient.post(endpoints.REGISTER, {
     data: {
       attributes: {
-        companyName: combined.company,
-        address: combined.address,
-        phoneNumber:combined.phoneNumber,
-        firstName: combined.firstName,
-        lastName: combined.lastName,       
-        email: combined.email,
-        password: combined.password,
+        companyName: combinedValues.company,
+        address: combinedValues.address,
+        phoneNumber:combinedValues.phoneNumber,
+        firstName: combinedValues.firstName,
+        lastName: combinedValues.lastName,       
+        email: combinedValues.email,
+        password: combinedValues.password,
        
       },
     },
