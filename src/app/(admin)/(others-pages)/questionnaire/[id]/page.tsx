@@ -1,6 +1,6 @@
 "use client";
 import { useParams } from "next/navigation";
-import { useFrameworkById,useFrameworkOptionById } from "@/api/actions/framework";
+import { useFrameworkById, useFrameworkOptionById } from "@/api/actions/framework";
 import Toast from "@/components/common/Toast";
 import useAuth from "@/auth/useAuth";
 // import { useRouter } from "next/navigation";
@@ -21,35 +21,35 @@ export default function DashboardPage() {
   const { user } = useAuth();
   const { data, isLoading, refetch } = useFrameworkById({ id, userId: user?.id });
   // const router = useRouter();
-  
+
   const framework = data?.data?.data;
   const { mutateAsync: submitOptionAsync } = useFrameworkOptionById();
   // const { mutateAsync: submitPercentageAsync } = useFrameWorkPercentage();
-//   const submitPercentage = async () => {
-//     await submitPercentageAsync({frameworkId: id, userId:user?.id})
-//       .then(() => {
-//         Toast({
-//           type: "success",
-//           message: "Framework submited successfully!",
-//         });
-//         router.push("/");
-//         refetch()
-//       })
-//       .catch((err) => {
-//     console.log(err);
-      
-//     })
-// }
+  //   const submitPercentage = async () => {
+  //     await submitPercentageAsync({frameworkId: id, userId:user?.id})
+  //       .then(() => {
+  //         Toast({
+  //           type: "success",
+  //           message: "Framework submited successfully!",
+  //         });
+  //         router.push("/");
+  //         refetch()
+  //       })
+  //       .catch((err) => {
+  //     console.log(err);
+
+  //     })
+  // }
 
   const handleOptionClick = async ({ opt, q }) => {
-    
-    try {      
+
+    try {
       const response = await submitOptionAsync({
         userId: user?.id,
         frameworkId: id,
         response: [{ question: q, answer: opt._id }],
       });
-    
+
       if (response?.status === 200) {
         Toast({
           type: "success",
@@ -67,7 +67,7 @@ export default function DashboardPage() {
     }
   };
 
-  
+
 
   return (
     <div>
@@ -83,62 +83,60 @@ export default function DashboardPage() {
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold text-gray-800">
                 {framework?.attributes?.name}
-              </h2>             
+              </h2>
             </div>
 
-              {
-                framework?.attributes?.questionnaires?.map((q, qIndex) => {
-             
-  const hasAnswered = q.options?.some((opt) => opt.answer);  
+            {
+              framework?.attributes?.questionnaires?.map((q, qIndex) => {
 
-  return (
-    <div key={qIndex} className="mb-6">
-      <h3 className="text-lg font-semibold text-gray-700 mb-3">
-        Q{qIndex + 1}: {q.question}
-      </h3>
-      <ul className="space-y-3">
-        {q.options?.map((opt, optIndex) => {
-const isDisabled = hasAnswered && framework?.attributes?.isSubmitted;
+                const hasAnswered = q.options?.some((opt) => opt.answer);
 
-          return (
-            <li
-              onClick={() => {
-                handleOptionClick({ opt, q: q._id });
-              }}
-              key={optIndex}
-              className={`flex justify-between items-center border p-4 rounded-md transition ${
-                isDisabled
-                  ? "bg-gray-50  hover:bg-gray-100"
-                  : "bg-gray-50 hover:bg-gray-100"
-              }`}
-            >
-              <div>
-                <p className="font-medium text-gray-800">{opt.text}</p>
-                {opt?.answer && (
-                  <p className="text-sm text-gray-500">
-                    Type:{" "}
-                    <span
-                      className={`font-semibold ${
-                        opt.type === "Risk" ? "text-red-600" : "text-green-600"
-                      }`}
-                    >
-                      {opt.type}
-                    </span>
-                  </p>
-                )}
-              </div>
-              {opt?.answer && (
-                <span className="text-sm font-semibold text-gray-600">
-                  Weightage: {opt.weightage}%
-                </span>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-})}
+                return (
+                  <div key={qIndex} className="mb-6">
+                    <h3 className="text-lg font-semibold text-gray-700 mb-3">
+                      Q{qIndex + 1}: {q.question}
+                    </h3>
+                    <ul className="space-y-3">
+                      {q.options?.map((opt, optIndex) => {
+                        const isDisabled = hasAnswered && framework?.attributes?.isSubmitted;
+
+                        return (
+                          <li
+                            onClick={() => {
+                              handleOptionClick({ opt, q: q._id });
+                            }}
+                            key={optIndex}
+                            className={`flex justify-between items-center border p-4 rounded-md transition ${isDisabled
+                                ? "bg-gray-50  hover:bg-gray-100"
+                                : "bg-gray-50 hover:bg-gray-100"
+                              }`}
+                          >
+                            <div>
+                              <p className="font-medium text-gray-800">{opt.text}</p>
+                              {opt?.answer && (
+                                <p className="text-sm text-gray-500">
+                                  Type:{" "}
+                                  <span
+                                    className={`font-semibold ${opt.type === "Risk" ? "text-red-600" : "text-green-600"
+                                      }`}
+                                  >
+                                    {opt.type}
+                                  </span>
+                                </p>
+                              )}
+                            </div>
+                            {opt?.answer && (
+                              <span className="text-sm font-semibold text-gray-600">
+                                Weightage: {opt.weightage}%
+                              </span>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                );
+              })}
 
           </div>
         </div>
@@ -147,6 +145,6 @@ const isDisabled = hasAnswered && framework?.attributes?.isSubmitted;
         <div className="flex justify-end mt-2">
           <Button onClick={submitPercentage}>Submit</Button>
         </div>} */}
-      </div>
+    </div>
   );
 }

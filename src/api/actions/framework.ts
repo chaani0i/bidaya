@@ -7,7 +7,7 @@ import {
     postFrameWorkPercentage,
     getFrameWorkPercentage
   } from "../services/framework";
-  import { useMutation, useQuery} from "@tanstack/react-query";
+  import { useMutation, useQuery,useQueryClient} from "@tanstack/react-query";
  
 
 export const useFrameworkQuery = () => {
@@ -31,8 +31,12 @@ export const useUserFrameworkQuery = (id) => {
     });
 };
 export const useFrameworkOptionById = () => {
+  const queryClient=useQueryClient()
 return useMutation({
   mutationFn: postFrameWorkQuestionAndOptionById,
+  onSuccess: ()=> {
+    queryClient.invalidateQueries({queryKey:['getFrameWorkById']})
+  }
    
 });
 };

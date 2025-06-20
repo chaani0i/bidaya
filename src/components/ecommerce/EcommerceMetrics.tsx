@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import Badge from "../ui/badge/Badge";
+ 
 import { useRouter } from "next/navigation";
 import { useUserFrameworkQuery} from "@/api/actions/framework";
 import useAuth from "@/auth/useAuth";
@@ -33,9 +33,9 @@ export const EcommerceMetrics = () => {
           Total Questions {framework?.questionnaires?.length ?? 0}
         </h4>
       </div>
-      <Badge color="success">
+       
         <Button  onClick={()=>router.push(`/questionnaire/${framework._id}`)}>Start</Button>
-      </Badge>
+      
     </div>
   </div>
 ))}
