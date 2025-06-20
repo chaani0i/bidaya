@@ -22,9 +22,10 @@ interface SignUpData {
 
 
 interface AuthContextType {
-  user: User | string;
-  setUser: (user: User | string) => void;
+  user: User | null;
+  setUser: (user: User | null) => void;
 }
+
 
 const useAuth = () => {
   const { user, setUser } = useContext(AuthContext)as AuthContextType;
@@ -42,7 +43,7 @@ const useAuth = () => {
 
   const logOut = () => {
     authStorage.removeToken();
-    setUser("");
+    setUser(null);
   };
 
   return { user, logIn, signUp, logOut, setUser };

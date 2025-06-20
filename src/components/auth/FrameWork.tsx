@@ -1,20 +1,22 @@
-"use client"
-import Checkbox from "@/components/form/input/Checkbox";
-import { useFrameworkQuery ,useUserFrameWork} from "@/api/actions/framework";
+"use client";
+
+import { useFrameworkQuery, useUserFrameWork } from "@/api/actions/framework";
 import Button from "@/components/ui/button/Button";
-import { FramWorkValidation } from "@/utils/validationSchema";
-import { useRouter } from "next/navigation";
-import { useFormik } from "formik";
+import Checkbox from "@/components/form/input/Checkbox";
 import Toast from "../common/Toast";
 import useAuth from "@/auth/useAuth";
+import { FramWorkValidation } from "@/utils/validationSchema";
+import { useFormik } from "formik";
+import { useRouter } from "next/navigation";
 
 export default function SelectFrameWork() {
-    const router = useRouter();
-    const { user } = useAuth();
-    const { data } = useFrameworkQuery();
-     const { mutateAsync } = useUserFrameWork();
-     const id=user?.id
- 
+  const router = useRouter();
+  const { user } = useAuth();
+  const { data } = useFrameworkQuery();
+  const { mutateAsync, isPending } = useUserFrameWork();
+
+  const frameworks = data?.data?.data ?? [];
+
   const {
     handleSubmit,
     values,
@@ -28,34 +30,31 @@ export default function SelectFrameWork() {
       selectedFrameworks: [] as string[],
     },
     validationSchema: FramWorkValidation,
-      onSubmit: async () => {  
-        const payload = {
-            data: {
-              attributes: {
-                user: id, // user's ID
-                frameworks: values.selectedFrameworks, // selected framework IDs
-              }
-            }
-          };
-        
-          
-          try {
-            const response = await mutateAsync(payload); // ✅ pass payload here
-            if (response?.status === 200) {
-              Toast({
-                type: "success",
-                message: "Frameworks saved successfully!",
-              });
-              router.push("/");
-            }
-          } catch (error) {
-            Toast({
-              type: error,
-              message: "Something went wrong while saving frameworks",
-            });
-          }
-      
-      
+    onSubmit: async () => {
+      const payload = {
+        data: {
+          attributes: {
+            user: user?.id,
+            frameworks: values.selectedFrameworks,
+          },
+        },
+      };
+
+      try {
+        const response = await mutateAsync(payload);
+        if (response?.status === 200) {
+          Toast({
+            type: "success",
+            message: "Frameworks saved successfully!",
+          });
+          router.push("/");
+        }
+      } catch (error) {
+        Toast({
+          type: "error",
+          message: error?.message || "Something went wrong while saving frameworks",
+        });
+      }
     },
   });
 
@@ -68,8 +67,6 @@ export default function SelectFrameWork() {
     setFieldValue("selectedFrameworks", updated);
   };
 
-  const frameworks = data?.data.data ?? [];
- 
   return (
     <div className="flex flex-col flex-1 lg:w-1/2 w-full">
       <div className="w-full max-w-md sm:pt-10 mx-auto mb-5" />
@@ -80,30 +77,37 @@ export default function SelectFrameWork() {
               Onboarding step 2
             </h1>
           </div>
-          <form>
+          <form onSubmit={handleSubmit}>
             <div className="space-y-6">
-            {frameworks?.length > 0 ? (
-  frameworks?.map((fw) => (
-    <div className="mb-5" key={fw.id}>
-      <Checkbox
-        id={`framework-${fw.id}`}
-        name="selectedFrameworks"
-        className="w-5 h-5"
-        label={fw?.attributes?.name}
-        value={values.selectedFrameworks.includes(fw.id)}
-        onChange={() => handleFrameworkToggle(fw.id)}
-        onBlur={handleBlur}
-      />
-    </div>
-  ))
-) : (
-  <p className="text-gray-500">Loading frameworks...</p>
-)}
+              {frameworks.length > 0 ? (
+                frameworks.map((fw) => (
+                  <div className="mb-5" key={fw.id}>
+                    <Checkbox
+                      id={`framework-${fw.id}`}
+                      name="selectedFrameworks"
+                      className="w-5 h-5"
+                      label={fw?.attributes?.name}
+                      value={values.selectedFrameworks.includes(fw.id)}
+                      onChange={() => handleFrameworkToggle(fw.id)}
+                      onBlur={handleBlur}
+                    />
+                  </div>
+                ))
+              ) : (
+                <p className="text-gray-500">Loading frameworks...</p>
+              )}
+
               {touched.selectedFrameworks && errors.selectedFrameworks && (
                 <p className="text-sm text-red-500">{errors.selectedFrameworks}</p>
               )}
+
               <div>
-                <Button className="w-full" size="sm" onClick={handleSubmit}>
+                <Button
+                  type="submit"
+                  size="sm"
+                  className="w-full"
+                  disabled={isPending}
+                >
                   Next
                 </Button>
               </div>

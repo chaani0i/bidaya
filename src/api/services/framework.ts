@@ -1,10 +1,14 @@
  
 import apiClient from "../client";
 import endpoints from "../endpoints";
-interface UserFrameWorkValues {
-    user: string;
-    frameworks: string[];
-  }
+export interface UserFrameWorkValues {
+  data: {
+    attributes: {
+      user: string;
+      frameworks: string[];
+    };
+  };
+}
  
 export const getFrameWork = async () => {
   const response = await apiClient.get(endpoints.FRAMEWORK);
@@ -20,18 +24,17 @@ export const getFrameWorkById = async ({ id, userId }) => {
 
  
 export const selectedUserFrameWork = async (values: UserFrameWorkValues) => {
-    const response = await apiClient.post(endpoints.USERFRAMEWORK, {
-        data: {
-          attributes: {
-            user: values?.data.attributes.user,
-            frameworks: values?.data.attributes.frameworks,
-          },
-        },
-      });
-  
-    return response;
-};
+  const response = await apiClient.post(endpoints.USERFRAMEWORK, {
+    data: {
+      attributes: {
+        user: values.data.attributes.user,
+        frameworks: values.data.attributes.frameworks,
+      },
+    },
+  });
 
+  return response;
+};
 export const getSelectedUserFrameWork = async (id) => {
     const response = await apiClient.get(`${endpoints.USERFRAMEWORK}/${id}`);
     return response;
