@@ -14,6 +14,10 @@ export const getFrameWork = async () => {
   const response = await apiClient.get(endpoints.FRAMEWORK);
   return response;
 };
+export const getOnBoardingFramework = async () => {
+  const response = await apiClient.get(`${endpoints.FRAMEWORK}/${endpoints.ONBOARDINGLIST}`);
+  return response;
+};
 export const getFrameWorkById = async ({ id, userId }) => {
  
   const response = await apiClient.get(`${endpoints.FRAMEWORK}/${id}`, {
