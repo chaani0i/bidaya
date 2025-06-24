@@ -1,6 +1,6 @@
 "use client";
 
-import { useFrameworkQuery, useUserFrameWork } from "@/api/actions/framework";
+import { useOnBoardingFramework, useUserFrameWork } from "@/api/actions/framework";
 import Button from "@/components/ui/button/Button";
 import Checkbox from "@/components/form/input/Checkbox";
 import Toast from "../common/Toast";
@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation";
 export default function SelectFrameWork() {
   const router = useRouter();
   const { user } = useAuth();
-  const { data } = useFrameworkQuery();
+  const { data } = useOnBoardingFramework();
   const { mutateAsync, isPending } = useUserFrameWork();
 
   const frameworks = data?.data?.data ?? [];
