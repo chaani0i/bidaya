@@ -23,7 +23,7 @@ export const EcommerceMetrics = () => {
       {framework.name}
           </p>
           <span className="text-sm text-gray-500 text-nowrap dark:text-gray-400">
-          Completion Percentage {framework?.percentage} %
+          Completion Percentage {framework?.percentage?.toFixed(2)} %
         </span>
 
     <div className="flex items-end justify-between mt-5">
