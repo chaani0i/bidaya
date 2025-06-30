@@ -1,4 +1,4 @@
-import SelectFrameWork from "@/components/auth/FrameWork";
+import SelectFrameWork from "@/components/auth/Framework";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
