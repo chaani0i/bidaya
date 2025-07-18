@@ -1,33 +1,23 @@
- 
-import { EcommerceMetrics } from "@/components/ecommerce/EcommerceMetrics";
-import React from "react";
- 
- 
+"use client";
 
-export default function Ecommerce() {
+import { EcommerceMetrics } from "@/components/ecommerce/EcommerceMetrics";
+import TeamMemberQuestionList from "@/components/dashboard/TeamMemberQuestionList";
+
+
+export default function Ecommerce({ role }) {
+  const isTeamOwner = role === "teamOwner";
+
+  
+
   return (
     <div className="grid grid-cols-12 gap-4 md:gap-6">
-      <div className="col-span-12 space-y-6  ">
-        <EcommerceMetrics />
-
-        {/* <MonthlySalesChart /> */}
+      <div className="col-span-12 space-y-6">
+        {!isTeamOwner ? (
+          <EcommerceMetrics />
+        ) : (
+         <TeamMemberQuestionList/>
+        )}
       </div>
-
-      {/* <div className="col-span-12 xl:col-span-5">
-        <MonthlyTarget />
-      </div>
-
-      <div className="col-span-12">
-        <StatisticsChart />
-      </div>
-
-      <div className="col-span-12 xl:col-span-5">
-        <DemographicCard />
-      </div>
-
-      <div className="col-span-12 xl:col-span-7">
-        <RecentOrders />
-      </div> */}
     </div>
   );
 }
