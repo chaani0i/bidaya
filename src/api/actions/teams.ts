@@ -1,5 +1,6 @@
 import {
-    TeamMember,
+    AddNewTeam,
+    AddTeamMember,
     getTeamsMember
   } from "../services/teams";
   import { useMutation ,useQuery, useQueryClient} from "@tanstack/react-query";
@@ -7,7 +8,7 @@ export const useTeamsMutation = () => {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: TeamMember,
+        mutationFn: AddNewTeam,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["getTeamsMember"] });
           },
@@ -20,3 +21,14 @@ export const useTeamsQuery = (userId) => {
       queryFn: () => getTeamsMember(userId),
     });
   };
+
+  export const useMembersMutation = () => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: AddTeamMember,
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["getTeamsMember"] });
+          },
+    });
+};

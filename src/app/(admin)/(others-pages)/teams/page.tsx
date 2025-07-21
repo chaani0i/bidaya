@@ -8,14 +8,14 @@ import TeamModal from '@/components/common/TeamModal';
 export default function TeamsPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newTeam, setNewTeam] = useState(null);
-  const router = useRouter();
+  const { push } = useRouter();
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
   const handleCardClick = () => {
     if (!newTeam) return;
-    router.push(`/teams/${newTeam.teamName}?data=${encodeURIComponent(JSON.stringify(newTeam))}`);
+    push(`/teams/${newTeam.teamName}?data=${encodeURIComponent(JSON.stringify(newTeam))}`);
   };
 
   return (
@@ -43,12 +43,7 @@ export default function TeamsPage() {
               A team that focuses on success and excellence.
             </p>
             </div>
-            <button
-              onClick={openModal}
-              className="ml-1.5 mt-2 items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-3 text-sm font-medium text-gray-700 shadow-theme-xs hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200"
-             >
-                Add New Member
-            </button>
+            
           </div>
         ) : (
           <div className="text-gray-500 dark:text-gray-400">No team found.</div>
