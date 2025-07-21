@@ -149,33 +149,33 @@ export default function DashboardPage() {
     }));
   };
 
- const handleSubmitAssignment = async ({
-  questionId,
-  optionId,
-}: {
-  questionId: string;
-  optionId: string;
-}) => {
-  const selected = selectedMembers[optionId];
+  const handleSubmitAssignment = async ({
+    questionId,
+    optionId,
+  }: {
+    questionId: string;
+    optionId: string;
+  }) => {
+    const selected = selectedMembers[optionId];
 
-  const payload = {
-    data: {
-      attributes: {
-        memberId: selected?.memberId,
-        teamId: selected?.teamId,
-        questions: [
-          {
-            framework: framework?.id,
-            questionnaires: [questionId],
-            options: [optionId],
-          },
-        ],
+    const payload = {
+      data: {
+        attributes: {
+          memberId: selected?.memberId,
+          teamId: selected?.teamId,
+          questions: [
+            {
+              framework: framework?.id,
+              questionnaires: [questionId],
+              options: [optionId],
+            },
+          ],
+        },
       },
-    },
-  };
+    };
 
-  console.log("----- payload -----", payload);
-};
+    console.log("----- payload -----", payload);
+  };
 
 
   return (
@@ -222,11 +222,10 @@ export default function DashboardPage() {
                             }
                           }}
                           key={optIndex}
-                          className={` border p-4 rounded-md transition ${
-                            isDisabled
+                          className={` border p-4 rounded-md transition ${isDisabled
                               ? "bg-gray-100 cursor-not-allowed"
                               : "bg-gray-50 hover:bg-gray-100 cursor-pointer"
-                          }`}
+                            }`}
                         >
                           <div className="w-full flex justify-between items-center">
                             <div>
@@ -239,11 +238,10 @@ export default function DashboardPage() {
                                   <p className="text-sm text-gray-500">
                                     Type:{" "}
                                     <span
-                                      className={`font-semibold ${
-                                        opt.type === "Risk"
+                                      className={`font-semibold ${opt.type === "Risk"
                                           ? "text-red-600"
                                           : "text-green-600"
-                                      }`}
+                                        }`}
                                     >
                                       {opt.type}
                                     </span>
@@ -290,24 +288,24 @@ export default function DashboardPage() {
                   {hasAssignableRiskAndMemberSelected && (
                     <div className="mt-4 flex justify-end">
                       <button
-                       onClick={() => {
-                       const answeredRiskOption = q.options?.find(
-                       (opt) =>
-                       opt?.answer &&
-                       opt?.type === "Risk" &&
-                       selectedMembers[opt._id]
-                       );
-                       if (answeredRiskOption) {
-                        handleSubmitAssignment({
-                        questionId: q._id,
-                        optionId: answeredRiskOption._id,
-                       });
-                       }
-                       }}
-  className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors duration-200"
->
-  Submit Assignment
-</button>
+                        onClick={() => {
+                          const answeredRiskOption = q.options?.find(
+                            (opt) =>
+                              opt?.answer &&
+                              opt?.type === "Risk" &&
+                              selectedMembers[opt._id]
+                          );
+                          if (answeredRiskOption) {
+                            handleSubmitAssignment({
+                              questionId: q._id,
+                              optionId: answeredRiskOption._id,
+                            });
+                          }
+                        }}
+                        className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors duration-200"
+                      >
+                        Submit Assignment
+                      </button>
 
                     </div>
                   )}
