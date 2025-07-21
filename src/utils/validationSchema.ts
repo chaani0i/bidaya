@@ -52,3 +52,16 @@ export const TeamsValidation = yup.object().shape({
   name: yup.string().required("Please enter team member"),
   role:yup.string().required("Please choose or enter role")
 })
+
+export const profileValidation = yup.object({
+  firstName: yup.string().required("First name is required"),
+  lastName: yup.string().required("Last name is required"),
+  companyName: yup.string().required("Company name is required"),
+  address: yup.string().required("Address is required"),
+  phoneNumber: yup.string()
+    .matches(/^[0-9]+$/, "Phone number must be digits only")
+    .min(7, "Phone number is too short")
+    .max(15, "Phone number is too long")
+    .required("Phone number is required"),
+  email: yup.string().email("Invalid email").required("Email is required"),
+});

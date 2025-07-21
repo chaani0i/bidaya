@@ -14,8 +14,6 @@ import { useRouter } from "next/navigation";
 import { useFormik } from "formik";
 import Toast from "../common/Toast";
 import PhoneInput from "../form/group-input/PhoneInput";
-import { useSignUp } from "@/app/SignUpContext";
-import { useEffect } from "react";
 import { usePersonalInformation } from "@/api/actions/profile";
 export default function Onboarding() {
 
@@ -49,7 +47,7 @@ export default function Onboarding() {
 
             const formData = new FormData();
 
-            formData.append("company", values?.company)
+            formData.append("companyName", values?.company)
             formData.append("address", values?.address)
             formData.append("phoneNumber", values?.phoneNumber)
 
