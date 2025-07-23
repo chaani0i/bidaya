@@ -38,6 +38,15 @@ export const getTeamsMember = async (userId) => {
   return response;
 };
 
+export const assignQuestion = async (values) => {  
+  const response = await apiClient.post(`${endpoints.TEAMS}${endpoints.ASSIGN}`, {
+      data: {
+        attributes: values,
+    },
+  });
+
+  return response;
+};
 export const AddTeamMember = async (values: NewMemberValues) => {  
   const response = await apiClient.post(`${endpoints.TEAMS}${endpoints.MEMBERS}`, {
     data: {
