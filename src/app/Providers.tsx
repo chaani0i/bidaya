@@ -19,13 +19,13 @@ export default function Providers({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
 
-  const allowedRoutes = ['/signin',"/signup","/onboarding","/framework","add-framework"];
+  const allowedRoutes = ['/signin', "/signup", "/onboarding", "/framework", "add-framework"];
 
   useEffect(() => {
     const token = localStorage.getItem('authToken');
 
     const handleAuth = async () => {
-      
+
       if (!token) {
         if (!allowedRoutes.includes(pathname)) {
           router.push('/signin');
@@ -36,7 +36,7 @@ export default function Providers({ children }: { children: ReactNode }) {
 
       try {
         const result = await getProfile();
-      
+
         setUser(result?.data?.data);
       } catch {
         localStorage.removeItem('authToken');
@@ -51,28 +51,28 @@ export default function Providers({ children }: { children: ReactNode }) {
     handleAuth();
   }, [pathname, router]);
 
-   
+
   if (isLoading) {
     return <Loader />;
   }
 
   if (!user && !allowedRoutes.includes(pathname)) {
-     
+
     return null;
   }
 
   return (
-   <ThemeProvider>
-        <AuthContext.Provider value={{ user, setUser }}>
-          <Toaster position="top-right" reverseOrder={false} />
-      <SidebarProvider>
-            <SignUpProvider>
-       <QueryClientProvider client={queryClient}>
-       {children}
-    </QueryClientProvider>
-    </SignUpProvider>
-      </SidebarProvider>
-        </AuthContext.Provider>
-      </ThemeProvider>
+    <ThemeProvider>
+      <AuthContext.Provider value={{ user, setUser }}>
+        <Toaster position="top-right" reverseOrder={false} />
+        <SidebarProvider>
+          <SignUpProvider>
+            <QueryClientProvider client={queryClient}>
+              {children}
+            </QueryClientProvider>
+          </SignUpProvider>
+        </SidebarProvider>
+      </AuthContext.Provider>
+    </ThemeProvider>
   );
 }

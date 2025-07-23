@@ -2,23 +2,28 @@
 import Checkbox from "@/components/form/input/Checkbox";
 import Input from "@/components/form/input/InputField";
 import Label from "@/components/form/Label";
-import {  EyeCloseIcon, EyeIcon } from "@/icons";
+import { EyeCloseIcon, EyeIcon } from "@/icons";
 import { signUpValidation } from "@/utils/validationSchema";
 import { useFormik } from "formik";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
- 
+
 import Button from "../ui/button/Button";
 import { useSignUp } from "@/app/SignUpContext";
+import { useRegisterMutation } from "@/api/actions/auth";
+import Toast from "../common/Toast";
+import useAuth from "@/auth/useAuth";
 
 export default function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
-    const { setSignUpData } = useSignUp(); 
-    
+  const { mutateAsync, isPending } = useRegisterMutation();
+  const { signUp } = useAuth();
 
-  const router = useRouter();
-  
+
+
+  const { push } = useRouter();
+
   const {
     handleSubmit,
     values,
@@ -38,8 +43,24 @@ export default function SignUpForm() {
     },
     validationSchema: signUpValidation,
     onSubmit: async (values) => {
-      setSignUpData(values); 
-      router.push("/onboarding"); 
+      await mutateAsync(values)
+        .then((response) => {
+
+          if (response?.status === 201) {
+            signUp(response?.data);
+            push('/onboarding');
+
+          }
+        })
+        .catch((error) => {
+
+          Toast({
+            type: "error",
+            message:
+              error?.response?.data?.message ||
+              error?.response?.data?.error?.[0]?.title,
+          });
+        });
     },
   });
 
@@ -56,9 +77,9 @@ export default function SignUpForm() {
             </p>
           </div>
           <div>
-            
-            
-<form onSubmit={handleSubmit}> 
+
+
+            <form onSubmit={handleSubmit}>
               <div className="space-y-5">
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   {/* <!-- First Name --> */}
@@ -141,7 +162,7 @@ export default function SignUpForm() {
                 </div>
                 {/* <!-- Checkbox --> */}
                 <div className="flex items-center gap-3 mb-5">
-                <Checkbox
+                  <Checkbox
                     id="checkbox"
                     name="termsAndCondition"
                     className="w-5 h-5"
@@ -149,7 +170,7 @@ export default function SignUpForm() {
                     onChange={handleChange}
                     onBlur={handleBlur}
                     error={touched.termsAndCondition && errors.termsAndCondition}
-                    />
+                  />
 
                   <p className="inline-block font-normal text-gray-500 dark:text-gray-400 ">
                     By creating an account means you agree to the{" "}
@@ -162,9 +183,8 @@ export default function SignUpForm() {
                     </span>
                   </p>
                 </div>
-                {/* <!-- Button --> */}
                 <div>
-                  <Button type="submit" className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
+                  <Button disabled={isPending} type="submit" className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
                     Sign Up
                   </Button>
                 </div>
