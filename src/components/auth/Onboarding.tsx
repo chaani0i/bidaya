@@ -14,8 +14,7 @@ import { useRouter } from "next/navigation";
 import { useFormik } from "formik";
 import Toast from "../common/Toast";
 import PhoneInput from "../form/group-input/PhoneInput";
-import { useSignUp } from "@/app/SignUpContext";
-import { useEffect } from "react";
+import { usePersonalInformation } from "@/api/actions/profile";
 export default function Onboarding() {
 
     const countries = [
@@ -25,11 +24,9 @@ export default function Onboarding() {
         { code: "AU", label: "+61" },
     ];
 
-    const router = useRouter();
-    const { signUpData } = useSignUp();
+    const { push } = useRouter();
 
-    const { signUp } = useAuth();
-    const { mutateAsync, isPending } = useRegisterMutation();
+    const { mutateAsync, isPending } = usePersonalInformation();
     const {
         handleSubmit,
         values,
@@ -46,25 +43,24 @@ export default function Onboarding() {
             phoneNumber: ""
         },
         validationSchema: onboardingValidation,
-        onSubmit: async (values) => {
+        onSubmit: async () => {
 
+            const formData = new FormData();
 
-            const combinedValues = {
-                ...signUpData,
-                ...values,
-            };
+            formData.append("companyName", values?.company)
+            formData.append("address", values?.address)
+            formData.append("phoneNumber", values?.phoneNumber)
 
-            await mutateAsync({ combinedValues })
+            await mutateAsync(formData)
                 .then((response) => {
 
-                    if (response?.status === 201) {
+                    if (response?.status === 200) {
                         Toast({
                             type: "success",
                             message: "Registration successful!",
                         });
 
-                        signUp(response?.data);
-                        router.push('/framework');
+                        push('/framework');
 
                     }
                 })
@@ -79,11 +75,7 @@ export default function Onboarding() {
                 });
         },
     });
-    useEffect(() => {
-        if (!signUpData) {
-            router.push("/signup");
-        }
-    }, [signUpData, router]);
+
     return (
         <div className="flex flex-col flex-1 lg:w-1/2 w-full">
 
