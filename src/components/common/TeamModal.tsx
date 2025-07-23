@@ -57,10 +57,10 @@ const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) => {
             closeModal();
           }
         })
-        .catch(() => {
+        .catch((error) => {
           Toast({
             type: "error",
-            message: "Something went wrong please try again",
+            message: error?.response?.data?.error?.[0]?.message,
           });
         });
     },
