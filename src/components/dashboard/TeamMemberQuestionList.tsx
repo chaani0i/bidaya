@@ -11,14 +11,21 @@ const TeamMemberQuestionList = () => {
 
   const handlePrintPayload = async (memberId, receiverId, frameworkId, optionId) => {
     const Payload = { userId: memberId, recieverId: receiverId, frameworkId, optionId };
-    await mutateAsync(Payload).then((response) => {
-      if (response?.status === 200) {
-        Toast({
-          type: 'success',
-          message: 'Update question type successful!',
+    await mutateAsync(Payload)
+      .then((response) => {
+        if (response?.status === 200) {
+          Toast({
+            type: 'success',
+            message: 'Update question type successful!',
+          });
+        }
+
+      }).catch((error) => {
+          Toast({
+            type: "error",
+            message: error?.response?.data?.error?.[0]?.message,
+          });
         });
-      }
-    });
   };
 
   return (
@@ -65,11 +72,10 @@ const TeamMemberQuestionList = () => {
                         <p className="text-sm text-gray-500">Team: {row.team}</p>
                       </div>
                       <span
-                        className={`px-2 py-1 rounded-full text-xs font-semibold ${
-                          row.type === 'Risk'
-                            ? 'bg-red-100 text-red-700'
-                            : 'bg-green-100 text-green-700'
-                        }`}
+                        className={`px-2 py-1 rounded-full text-xs font-semibold ${row.type === 'Risk'
+                          ? 'bg-red-100 text-red-700'
+                          : 'bg-green-100 text-green-700'
+                          }`}
                       >
                         {row.type}
                       </span>
