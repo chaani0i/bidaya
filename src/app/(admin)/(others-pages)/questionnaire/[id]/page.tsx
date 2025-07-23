@@ -4,8 +4,10 @@ import {
   useFrameworkById,
   useFrameworkOptionById,
 } from "@/api/actions/framework";
+import { useAssignQuestion, useTeamsQuery } from "@/api/actions/teams";
 import useAuth from "@/auth/useAuth";
 import Toast from "@/components/common/Toast";
+import Button from "@/components/ui/button/Button";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 
@@ -27,95 +29,15 @@ export default function DashboardPage() {
     id,
     userId: user?.id,
   });
+  const { data: teamMembers } = useTeamsQuery(user?.id);
+
 
   const framework = data?.data?.data;
   const { mutateAsync: submitOptionAsync } = useFrameworkOptionById();
 
+  const { mutateAsync: assignQuestion, isPending } = useAssignQuestion()
+
   const [selectedMembers, setSelectedMembers] = useState({});
-  const teamMembers = [
-    {
-      _id: "68791da1e26aa5d6f55b9d4d",
-      user: "64bcb123abc4567890def123",
-      name: "Alpha Team",
-      members: [
-        {
-          _id: "6879eb69147b35d5a420af38",
-          teamRole: "QA",
-          firstName: "Ali Khan",
-          companyName: "",
-          address: "",
-          countryCode: "",
-          email: "ali@example.com",
-          password:
-            "$2a$10$VYeoi2Qf1jLmt/FDfl7edONoO/qVpkeEppwspEyQCB6nqX1Oe8Tiy",
-          passwordChangedRequest: false,
-          isEmailVerified: false,
-          code: "",
-          codeCreationTime: "",
-          isDeleted: false,
-          createdAt: "2025-07-18T06:36:25.727Z",
-          updatedAt: "2025-07-18T06:36:25.727Z",
-          __v: 0,
-          id: "6879eb69147b35d5a420af38",
-        },
-        {
-          _id: "6879f180147b35d5a420af3e",
-          teamRole: "developer",
-          firstName: "sadam Khan",
-          companyName: "",
-          address: "",
-          countryCode: "",
-          email: "sssss@example.com",
-          password:
-            "$2a$10$vBbdCCBuzTPxdg62oMcQ9uFYTb0Y4JQ.jMIb.5gC1UdqFkTYNtUhW",
-          passwordChangedRequest: false,
-          isEmailVerified: false,
-          code: "",
-          codeCreationTime: "",
-          isDeleted: false,
-          createdAt: "2025-07-18T07:02:24.580Z",
-          updatedAt: "2025-07-18T07:02:24.580Z",
-          __v: 0,
-          id: "6879f180147b35d5a420af3e",
-        },
-      ],
-      createdAt: "2025-07-17T15:58:25.082Z",
-      updatedAt: "2025-07-18T07:02:24.582Z",
-      __v: 0,
-      id: "68791da1e26aa5d6f55b9d4d",
-    },
-    {
-      _id: "6879f1f8147b35d5a420af45",
-      user: "64bcb123abc4567890def123",
-      name: "Agile Team",
-      members: [
-        {
-          _id: "6879f1f8147b35d5a420af43",
-          teamRole: "Developer",
-          firstName: "arslan Doe",
-          companyName: "",
-          address: "",
-          countryCode: "",
-          email: "arslan@example.com",
-          password:
-            "$2a$10$g9QEzvUMWe7KXF7x//bj5.iaUea5yi/E83HecP4JSgLlO9eMIWEou",
-          passwordChangedRequest: false,
-          isEmailVerified: false,
-          code: "",
-          codeCreationTime: "",
-          isDeleted: false,
-          createdAt: "2025-07-18T07:04:24.163Z",
-          updatedAt: "2025-07-18T07:04:24.163Z",
-          __v: 0,
-          id: "6879f1f8147b35d5a420af43",
-        },
-      ],
-      createdAt: "2025-07-18T07:04:24.169Z",
-      updatedAt: "2025-07-18T07:04:24.169Z",
-      __v: 0,
-      id: "6879f1f8147b35d5a420af45",
-    },
-  ];
 
   const handleOptionClick = async ({ opt, q }) => {
     try {
@@ -159,22 +81,31 @@ export default function DashboardPage() {
     const selected = selectedMembers[optionId];
 
     const payload = {
-      data: {
-        attributes: {
-          memberId: selected?.memberId,
-          teamId: selected?.teamId,
-          questions: [
-            {
-              framework: framework?.id,
-              questionnaires: [questionId],
-              options: [optionId],
-            },
-          ],
+      memberId: selected?.memberId,
+      teamId: selected?.teamId,
+      questions: [
+        {
+          framework: framework?.id,
+          questionnaires: [questionId],
+          options: [optionId],
         },
-      },
+      ],
     };
-
-    console.log("----- payload -----", payload);
+    await assignQuestion(payload)
+      .then((response) => {
+        if (response?.status === 201) {
+          Toast({
+            type: "success",
+            message: "Question assign successfully!",
+          });
+        }
+      })
+      .catch(() => {
+        Toast({
+          type: "error",
+          message: "Something went wrong please try again",
+        });
+      });
   };
 
 
@@ -223,8 +154,8 @@ export default function DashboardPage() {
                           }}
                           key={optIndex}
                           className={` border p-4 rounded-md transition ${isDisabled
-                              ? "bg-gray-100 cursor-not-allowed"
-                              : "bg-gray-50 hover:bg-gray-100 cursor-pointer"
+                            ? "bg-gray-100 cursor-not-allowed"
+                            : "bg-gray-50 hover:bg-gray-100 cursor-pointer"
                             }`}
                         >
                           <div className="w-full flex justify-between items-center">
@@ -239,8 +170,8 @@ export default function DashboardPage() {
                                     Type:{" "}
                                     <span
                                       className={`font-semibold ${opt.type === "Risk"
-                                          ? "text-red-600"
-                                          : "text-green-600"
+                                        ? "text-red-600"
+                                        : "text-green-600"
                                         }`}
                                     >
                                       {opt.type}
@@ -262,16 +193,18 @@ export default function DashboardPage() {
                               id={`assign-member-${opt._id}`}
                               className="w-full border rounded px-3 py-2 text-sm text-gray-700"
                               value={selectedMembers[opt._id]?.memberId || ""}
+                              onClick={(e) => e.stopPropagation()}
                               onChange={(e) => {
+                                e.stopPropagation();
                                 const memberId = e.target.value;
-                                const team = teamMembers.find((team) =>
+                                const team = teamMembers?.data.find((team) =>
                                   team.members.some((m) => m.id === memberId)
                                 );
                                 handleAssignMember(opt._id, memberId, team?.id);
                               }}
                             >
                               <option value="">Select member</option>
-                              {teamMembers?.flatMap((team) =>
+                              {teamMembers?.data?.flatMap((team) =>
                                 team.members.map((member) => (
                                   <option key={member.id} value={member.id}>
                                     {member.firstName} ({team.name})
@@ -279,6 +212,7 @@ export default function DashboardPage() {
                                 ))
                               )}
                             </select>
+
                           )}
                         </li>
                       );
@@ -287,25 +221,25 @@ export default function DashboardPage() {
 
                   {hasAssignableRiskAndMemberSelected && (
                     <div className="mt-4 flex justify-end">
-                      <button
+                      <Button
+                        disabled={isPending}
                         onClick={() => {
-                          const answeredRiskOption = q.options?.find(
-                            (opt) =>
-                              opt?.answer &&
-                              opt?.type === "Risk" &&
-                              selectedMembers[opt._id]
+                          const optionId = Object.keys(selectedMembers).find(
+                            (id) => q.options.some((opt) => opt._id === id && opt.type === "Risk" && opt.answer)
                           );
-                          if (answeredRiskOption) {
+
+                          if (optionId) {
                             handleSubmitAssignment({
                               questionId: q._id,
-                              optionId: answeredRiskOption._id,
+                              optionId,
                             });
                           }
                         }}
+
                         className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors duration-200"
                       >
                         Submit Assignment
-                      </button>
+                      </Button>
 
                     </div>
                   )}
