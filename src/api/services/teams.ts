@@ -1,28 +1,36 @@
 import apiClient from "../client";
 import endpoints from "../endpoints";
 
-interface TeamsMemberValues {
+interface NewTeamValues {
+  userId: string;
+  name: string;
+  members: {
     name: string;
-  role: string;
-  user:string
-  }
-export const TeamMember = async (userId,values: TeamsMemberValues) => {
-  const payload: TeamsMemberValues = {
-    ...values,
-    user: userId, 
-  };
+    email: string;
+    role: string;
+  }[];
+}
+interface NewMemberValues {
+  teamId: string;
+  members: {
+    name: string;
+    email: string;
+    role: string;
+  }[];
+}
 
-    const response = await apiClient.post(endpoints.TEAMS, {
-      data: {
-        attributes: payload,
-      },
-    });
-  
-    return response;
+export const AddNewTeam = async (values: NewTeamValues) => {  
+  const response = await apiClient.post(endpoints.TEAMS, {
+    data: {
+        attributes: values,
+    },
+  });
+
+  return response;
 };
 export const getTeamsMember = async (userId) => {
-  
-  const response = await apiClient.get(endpoints.TEAMS,{
+
+  const response = await apiClient.get(endpoints.TEAMS, {
     params: {
       id: userId
     }
@@ -32,6 +40,15 @@ export const getTeamsMember = async (userId) => {
 
 export const assignQuestion = async (values) => {  
   const response = await apiClient.post(`${endpoints.TEAMS}${endpoints.ASSIGN}`, {
+      data: {
+        attributes: values,
+    },
+  });
+
+  return response;
+};
+export const AddTeamMember = async (values: NewMemberValues) => {  
+  const response = await apiClient.post(`${endpoints.TEAMS}${endpoints.MEMBERS}`, {
     data: {
         attributes: values,
     },

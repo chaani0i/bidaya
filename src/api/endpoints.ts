@@ -5,6 +5,7 @@ export default Object.freeze({
   FRAMEWORK: '/framework',
   TEAMS: '/teams',
   ASSIGN: '/assign',
+  MEMBERS: '/members',
   USERFRAMEWORK: '/userframework',
   FRAMEWORKERCENT:'/frameworkpercent',
   ONBOARDINGLIST: '/onboardinglist'
