@@ -4,11 +4,21 @@ import React, { useState } from 'react';
 import Toast from '../common/Toast';
 import Button from '../ui/button/Button';
 
+const TABLE_HEADERS = [
+  { key: 'team', label: 'Team' },
+  { key: 'member', label: 'Member' },
+  { key: 'framework', label: 'Framework' },
+  { key: 'question', label: 'Question' },
+  { key: 'option', label: 'Option' },
+  { key: 'type', label: 'Type' },
+  { key: 'action', label: 'Action' },
+];
+
 const TeamMemberQuestionList = () => {
   const { user } = useAuth();
   const { data } = useTeamsAssign(user?.id);
   const { mutateAsync } = useUpdateQuestionType();
-  const [loadingId, setLoadingId] = useState(null); // track which button is loading
+  const [loadingId, setLoadingId] = useState(null);
 
   const assignments = data?.data || [];
 
@@ -38,81 +48,92 @@ const TeamMemberQuestionList = () => {
       });
   };
 
+  const rows = assignments.flatMap((assignment) =>
+    (assignment?.questions || []).map((q) => {
+      const member = assignment?.member;
+      const teamUser = assignment?.teams?.user;
+      const option = q.options?.[0];
+
+      return {
+        id: q._id,
+        team: assignment?.teams?.name || 'N/A',
+        member: member?.firstName || 'Unknown',
+        framework: q.framework?.name || 'N/A',
+        question: q.questionnaires?.[0]?.question || 'N/A',
+        option: option?.text || 'N/A',
+        type: option?.type || 'N/A',
+        memberId: member?.id,
+        receiverId: teamUser?.id,
+        frameworkId: q.framework?.id,
+        optionId: option?.id,
+      };
+    })
+  );
+
   return (
     <div className="p-6 bg-gray-50 min-h-screen">
       <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
         Assigned Team Questions
       </h2>
 
-      {assignments.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 bg-white rounded-lg shadow-sm border border-gray-200">
+      {rows.length === 0 ? (
+        <div className="flex flex-col items-center justify-center py-20 bg-white rounded-lg shadow border border-gray-200">
           <p className="text-gray-500 text-lg mb-2">No questions assigned yet.</p>
           <p className="text-gray-400 text-sm">Check back later when assignments are available.</p>
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {assignments.flatMap((assignment) =>
-            (assignment?.questions || []).map((q) => {
-              const member = assignment?.member;
-              const teamUser = assignment?.teams?.user;
-              const option = q.options?.[0];
-
-              const row = {
-                id: q._id,
-                member: member?.firstName || 'Unknown',
-                team: assignment?.teams?.name || 'N/A',
-                framework: q.framework?.name,
-                question: q.questionnaires?.[0]?.question,
-                option: option?.text,
-                type: option?.type,
-                memberId: member?.id,
-                receiverId: teamUser?.id,
-                frameworkId: q.framework?.id,
-                optionId: option?.id,
-              };
-
-              return (
-                <div
+        <div className="overflow-x-auto">
+          <table className="min-w-full bg-white shadow-md rounded-lg border border-gray-200">
+            <thead className="bg-gray-100 text-gray-700 text-sm sticky top-0 z-10">
+              <tr>
+                {TABLE_HEADERS.map((header) => (
+                  <th key={header.key} className="py-3 px-4 text-left font-medium">
+                    {header.label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="text-sm text-gray-700">
+              {rows.map((row, idx) => (
+                <tr
                   key={row.id}
-                  className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-200 p-5 border border-gray-100 flex flex-col"
+                  className={`border-t border-gray-200 transition ${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'
+                    }`}
                 >
-                  <div className="flex items-center justify-between mb-4">
-                    <div>
-                      <h3 className="text-lg font-semibold text-gray-900">{row.member}</h3>
-                      <p className="text-sm text-gray-500">Team: {row.team}</p>
-                    </div>
+                  <td className="py-3 px-4">{row.team}</td>
+                  <td className="py-3 px-4">{row.member}</td>
+                  <td className="py-3 px-4">{row.framework}</td>
+                  <td className="py-3 px-4 max-w-xs truncate" title={row.question}>
+                    {row.question}
+                  </td>
+                  <td className="py-3 px-4">{row.option}</td>
+                  <td className="py-3 px-4">
                     <span
                       className={`px-2 py-1 rounded-full text-xs font-medium ${row.type === 'Risk'
-                        ? 'bg-red-100 text-red-600'
-                        : 'bg-green-100 text-green-600'
+                          ? 'bg-red-100 text-red-600'
+                          : 'bg-green-100 text-green-600'
                         }`}
                     >
                       {row.type}
                     </span>
-                  </div>
-
-                  <div className="text-sm text-gray-700 space-y-1 mb-4">
-                    <p><span className="font-medium">Framework:</span> {row.framework}</p>
-                    <p><span className="font-medium">Question:</span> {row.question}</p>
-                    <p><span className="font-medium">Option:</span> {row.option}</p>
-                  </div>
-
-                  {option?.type === "Risk" ? (
+                  </td>
+                  <div className="flex justify-center items-center">
                     <Button
                       onClick={() => handlePrintPayload(row)}
                       disabled={loadingId === row.id}
-                      className="mt-auto px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200"
+                      className={`w-[120px] h-[32px] text-sm font-medium rounded-md mt-[6px] ${loadingId === row.id
+                          ? 'bg-blue-300 text-white cursor-not-allowed'
+                          : 'bg-blue-600 hover:bg-blue-700 text-white'
+                        }`}
                     >
-                      {loadingId === row.id ? 'Updating...' : 'Update Question Type'}
+                      {loadingId === row.id ? 'Updating...' : 'Update Type'}
                     </Button>
-                  ) : (
-                    <p className="mt-auto text-sm text-green-600 font-medium">✅ Already Updated</p>
-                  )}
+                  </div>
 
-                </div>
-              );
-            })
-          )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </div>

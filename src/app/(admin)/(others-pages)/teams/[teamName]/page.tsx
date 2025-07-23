@@ -39,7 +39,7 @@ export default function TeamDetailPage() {
   console.log(team)
 
   return (
-    <div className="p-6">
+    <div className="p-6 bg-white">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
         <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
           {team?.name}
