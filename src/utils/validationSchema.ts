@@ -53,7 +53,7 @@ export const TeamsValidation = yup.object().shape({
   role:yup.string().required("Please choose or enter role")
 })
 export const TeamModalValidation = yup.object().shape({
-  teamName: yup.string().required("Team name is required."),
+  name: yup.string().required("Team name is required."),
   members: yup.array().of(
     yup.object().shape({
       name: yup.string().required("Member name is required."),

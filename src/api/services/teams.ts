@@ -3,7 +3,7 @@ import endpoints from "../endpoints";
 
 interface NewTeamValues {
   userId: string;
-  teamName: string;
+  name: string;
   members: {
     name: string;
     email: string;
@@ -32,7 +32,7 @@ export const getTeamsMember = async (userId) => {
 
   const response = await apiClient.get(endpoints.TEAMS, {
     params: {
-      userId: userId
+      id: userId
     }
   });
   return response;

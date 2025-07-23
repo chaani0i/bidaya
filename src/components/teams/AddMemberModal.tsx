@@ -7,6 +7,7 @@ import { useMembersMutation } from "@/api/actions/teams";
 import { AddMemberValidiation } from "@/utils/validationSchema";
 import Toast from "../common/Toast";
 import { useRouter } from "next/navigation";
+import Button from "../ui/button/Button";
 
 interface Member {
   name: string;
@@ -21,13 +22,13 @@ interface Team {
 interface ComponentCardProps {
   isOpen: boolean;
   closeModal: () => void;
-  setNewTeam?: (team: Team) => void;
+  teamId: string; 
 }
 
-const AddMemberModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) => {
-  const { mutateAsync } = useMembersMutation();
-    const { push } = useRouter();
-  
+const AddMemberModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal, teamId }) => {
+  const { mutateAsync, isPending } = useMembersMutation();
+  const { push } = useRouter();
+
 
   const formik = useFormik<Team>({
     initialValues: {
@@ -43,25 +44,25 @@ const AddMemberModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) =>
     onSubmit: async (values) => {
       const payload = {
         ...values,
-        teamId: "987654321",
+        teamId: teamId,
       };
-        await mutateAsync(payload)
+      await mutateAsync(payload)
         .then((response) => {
-          if (response?.status === 201) {
+          if (response?.status === 200) {
             Toast({
               type: "success",
-            message: "New Team added successfully!",
+              message: "New Team added successfully!",
             });
-          formik.resetForm();
-          closeModal();
-          push('/teams')
+            formik.resetForm();
+            closeModal();
+            push('/teams')
           }
         })
         .catch(() => {
-         Toast({
-          type: "error",
-          message: "Something went wrong please try again",
-        });
+          Toast({
+            type: "error",
+            message: "Something went wrong please try again",
+          });
         });
     },
   });
@@ -97,6 +98,8 @@ const AddMemberModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) =>
     Success: "success",
     Primary: "primary",
     Warning: "warning",
+    Developer: "developer",
+
   };
 
   const getMemberTouched = (index: number) =>
@@ -110,7 +113,7 @@ const AddMemberModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) =>
       onClose={closeModal}
       className="w-full max-w-3xl mx-auto my-10 bg-white rounded-xl shadow-2xl p-6 lg:p-10 max-h-[550px] overflow-y-auto"
     >
-      <h2 className="text-3xl font-bold mb-8 text-gray-800 text-center">Create Team</h2>
+      <h2 className="text-3xl font-bold mb-8 text-gray-800 text-center">Add Member</h2>
 
       <form onSubmit={formik.handleSubmit} className="space-y-6">
         <div className="space-y-6">
@@ -200,12 +203,12 @@ const AddMemberModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) =>
             + Add Member
           </button>
 
-          <button
+          <Button disabled={isPending}
             type="submit"
             className="w-full md:w-auto px-6 py-2.5 bg-green-600 text-white font-semibold rounded-md hover:bg-green-700"
           >
             Submit Team
-          </button>
+          </Button>
         </div>
       </form>
     </Modal>

@@ -7,6 +7,7 @@ import { FiTrash2 } from "react-icons/fi";
 import { useTeamsMutation } from "@/api/actions/teams";
 import Toast from "./Toast";
 import { TeamModalValidation } from "@/utils/validationSchema";
+import Button from "../ui/button/Button";
 
 interface Member {
   name: string;
@@ -15,23 +16,22 @@ interface Member {
 }
 
 interface Team {
-  teamName: string;
+  name: string;
   members: Member[];
 }
 
 interface ComponentCardProps {
   isOpen: boolean;
   closeModal: () => void;
-  setNewTeam?: (team: Team) => void;
 }
 
-const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal, setNewTeam }) => {
-  const { mutateAsync } = useTeamsMutation();
+const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) => {
+  const { mutateAsync, isPending } = useTeamsMutation();
   const { user } = useAuth();
 
   const formik = useFormik<Team>({
     initialValues: {
-      teamName: "",
+      name: "",
       members: [
         {
           name: "",
@@ -51,18 +51,17 @@ const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal, setNewTea
           if (response?.status === 201) {
             Toast({
               type: "success",
-            message: "New Team added successfully!",
+              message: "New Team added successfully!",
             });
-           setNewTeam?.(values);
-          formik.resetForm();
-          closeModal();
+            formik.resetForm();
+            closeModal();
           }
         })
         .catch(() => {
-         Toast({
-          type: "error",
-          message: "Something went wrong please try again",
-        });
+          Toast({
+            type: "error",
+            message: "Something went wrong please try again",
+          });
         });
     },
   });
@@ -84,14 +83,18 @@ const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal, setNewTea
     index?: number
   ) => {
     const { name, value } = e.target;
-    if (name === "teamName") {
-      formik.setFieldValue(name, value);
-    } else if (index !== undefined) {
+
+    if (index !== undefined) {
       const updatedMembers = [...formik.values.members];
       updatedMembers[index][name] = value;
       formik.setFieldValue("members", updatedMembers);
     }
+
+    if (index === undefined && name === "name") {
+      formik.setFieldValue("name", value);
+    }
   };
+
   const roleOptions = {
     Danger: "danger",
     Success: "success",
@@ -117,15 +120,15 @@ const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal, setNewTea
           <label className="block text-sm font-semibold mb-2 text-gray-700">Team Name</label>
           <input
             type="text"
-            name="teamName"
+            name="name"
             placeholder="Enter team name"
-            value={formik.values.teamName}
+            value={formik.values.name}
             onChange={handleChange}
             onBlur={formik.handleBlur}
             className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-          {formik.touched.teamName && formik.errors.teamName && (
-            <p className="text-red-500 text-sm mt-1">{formik.errors.teamName}</p>
+          {formik.touched.name && formik.errors.name && (
+            <p className="text-red-500 text-sm mt-1">{formik.errors.name}</p>
           )}
         </div>
 
@@ -216,12 +219,13 @@ const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal, setNewTea
             + Add Member
           </button>
 
-          <button
+          <Button
+            disabled={isPending}
             type="submit"
             className="w-full md:w-auto px-6 py-2.5 bg-green-600 text-white font-semibold rounded-md hover:bg-green-700"
           >
             Submit Team
-          </button>
+          </Button>
         </div>
       </form>
     </Modal>
