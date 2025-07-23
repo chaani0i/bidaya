@@ -52,3 +52,28 @@ export const TeamsValidation = yup.object().shape({
   name: yup.string().required("Please enter team member"),
   role:yup.string().required("Please choose or enter role")
 })
+export const TeamModalValidation = yup.object().shape({
+  name: yup.string().required("Team name is required."),
+  members: yup.array().of(
+    yup.object().shape({
+      name: yup.string().required("Member name is required."),
+      email: yup
+        .string()
+        .email("Please enter a valid email.")
+        .required("Member email is required."),
+      role: yup.string().required("Role is required."),
+    })
+  ).min(1, "At least one member is required."),
+});
+export const AddMemberValidiation = yup.object().shape({
+  members: yup.array().of(
+    yup.object().shape({
+      name: yup.string().required("Member name is required."),
+      email: yup
+        .string()
+        .email("Please enter a valid email.")
+        .required("Member email is required."),
+      role: yup.string().required("Role is required."),
+    })
+  ).min(1, "At least one member is required."),
+});
