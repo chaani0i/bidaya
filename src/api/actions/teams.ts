@@ -2,7 +2,9 @@ import {
     AddNewTeam,
     AddTeamMember,
     assignQuestion,
-    getTeamsMember
+    getTeamsAssign,
+    getTeamsMember,
+    updateQuestionType
   } from "../services/teams";
   import { useMutation ,useQuery, useQueryClient} from "@tanstack/react-query";
 export const useTeamsMutation = () => {
@@ -36,5 +38,20 @@ export const useTeamsQuery = (userId) => {
 
   return useMutation({
     mutationFn: assignQuestion,
+  });
+};export const useTeamsAssign = (userId) => {
+  return useQuery({
+    queryKey: ["getTeamsAssign"],
+    queryFn: () => getTeamsAssign(userId),
+  });
+};
+export const useUpdateQuestionType = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: updateQuestionType,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["updateQuestionType"] });
+    },
   });
 };

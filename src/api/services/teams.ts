@@ -55,4 +55,19 @@ export const AddTeamMember = async (values: NewMemberValues) => {
   });
 
   return response;
+};export const getTeamsAssign = async (userId) => {
+  const response = await apiClient.get(`${endpoints.TEAMS}${endpoints.ASSIGN}`, {
+    params: {
+      memberId: userId
+    }
+  });
+
+  return response;
 };
+export const updateQuestionType = async (values) => {
+  const response = await apiClient.patch(`${endpoints.TEAMS}${endpoints.UPDATETYPE}`,
+    values,
+  );
+
+  return response;
+}
