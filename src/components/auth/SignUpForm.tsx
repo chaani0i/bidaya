@@ -10,7 +10,6 @@ import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 
 import Button from "../ui/button/Button";
-import { useSignUp } from "@/app/SignUpContext";
 import { useRegisterMutation } from "@/api/actions/auth";
 import Toast from "../common/Toast";
 import useAuth from "@/auth/useAuth";
@@ -185,7 +184,8 @@ export default function SignUpForm() {
                 </div>
                 <div>
                   <Button disabled={isPending} type="submit" className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600">
-                    Next                  </Button>
+                    Next
+                                      </Button>
                 </div>
               </div>
             </form>

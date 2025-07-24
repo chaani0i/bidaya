@@ -199,33 +199,33 @@ export default function DashboardPage() {
                             <>
                               {opt?.assignedTo?.firstName ? (
                                 <span className="text-sm text-gray-700">
-                                  You assigned this question option "<strong>{opt?.text}</strong>" to{" "}
+                                  You assigned this question option &quot;<strong>{opt?.text}</strong>&quot; to{" "}
                                   <strong>{opt?.assignedTo?.firstName}</strong>
                                 </span>
                               ) : (
-                              <select
-                                id={`assign-member-${opt?._Id}`}
-                                className="w-full border rounded px-3 py-2 text-sm text-gray-700"
-                                value={selectedMembers[opt.Id]?.memberId || ""}
-                                onClick={(e) => e.stopPropagation()}
-                                onChange={(e) => {
-                                  e.stopPropagation();
-                                  const memberId = e.target.value;
-                                  const team = teamMembers?.data?.find((team) =>
-                                    team.members.some((m) => m?.id === memberId)
-                                  );
-                                  handleAssignMember(opt.Id, memberId, team?.id);
-                                }}
-                              >
-                                <option value="">Select member</option>
-                                {teamMembers?.data?.flatMap((team) =>
-                                  team?.members.map((member) => (
-                                    <option key={member?.id} value={member?.id}>
-                                      {member?.firstName} ({team?.name})
-                                    </option>
-                                  ))
-                                )}
-                              </select>
+                                <select
+                                  id={`assign-member-${opt?._Id}`}
+                                  className="w-full border rounded px-3 py-2 text-sm text-gray-700"
+                                  value={selectedMembers[opt.Id]?.memberId || ""}
+                                  onClick={(e) => e.stopPropagation()}
+                                  onChange={(e) => {
+                                    e.stopPropagation();
+                                    const memberId = e.target.value;
+                                    const team = teamMembers?.data?.find((team) =>
+                                      team.members.some((m) => m?.id === memberId)
+                                    );
+                                    handleAssignMember(opt.Id, memberId, team?.id);
+                                  }}
+                                >
+                                  <option value="">Select member</option>
+                                  {teamMembers?.data?.flatMap((team) =>
+                                    team?.members.map((member) => (
+                                      <option key={member?.id} value={member?.id}>
+                                        {member?.firstName} ({team?.name})
+                                      </option>
+                                    ))
+                                  )}
+                                </select>
                               )}
                             </>
                           )}
