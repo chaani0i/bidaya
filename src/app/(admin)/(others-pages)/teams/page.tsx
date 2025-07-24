@@ -16,7 +16,7 @@ export default function TeamsPage() {
   const closeModal = () => setIsModalOpen(false);
 
   const handleCardClick = (team) => {
-    push(`/teams/${team.teamName}?data=${encodeURIComponent(JSON.stringify(team))}`);
+    push(`/teams/${team?.teamName}?data=${encodeURIComponent(JSON.stringify(team))}`);
   };
 
   const teams = [...(data?.data || [])];
@@ -47,13 +47,13 @@ export default function TeamsPage() {
               className="cursor-pointer rounded-lg border border-gray-200 p-5 shadow-sm transition hover:shadow-md dark:border-gray-700 bg-white dark:bg-gray-800"
             >
               <h2 className="text-lg font-semibold text-gray-800 dark:text-white">
-                {team.name}
+                {team?.name}
               </h2>
               <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">
-                {team.description || 'A team that focuses on success and excellence.'}
+                {team?.description || 'A team that focuses on success and excellence.'}
               </p>
               <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
-                👥 {team.members?.length || 0} {team.members?.length === 1 ? 'member' : 'members'}
+                👥 {team?.members?.length || 0} {team?.members?.length === 1 ? 'member' : 'members'}
               </p>
             </div>
           ))}

@@ -23,7 +23,7 @@ export default function NotificationDropdown() {
         console.log(response)
       })
   };
-  const hasUnread = data?.data?.notifications?.some((item: any) => !item.isRead);
+  const hasUnread = data?.data?.notifications?.some((item: any) => !item?.isRead);
   useEffect(() => {
     const interval = setInterval(() => {
       refetch();
@@ -87,15 +87,15 @@ export default function NotificationDropdown() {
                   <span className="block ml-3">
                     <span className="mb-1.5 block space-x-1 text-theme-sm text-gray-500 dark:text-gray-400">
                       <span className="font-medium text-gray-800 dark:text-white/90">
-                        {item.text}
+                        {item?.text}
                       </span>
                       <span className="text-gray-600 dark:text-gray-400">
-                        — {item.description}
+                        — {item?.description}
                       </span>
                     </span>
                     <span className="flex items-center gap-2 text-gray-500 text-theme-xs dark:text-gray-400">
                       <span>
-                        {new Date(item.createdAt).toLocaleDateString(undefined, {
+                        {new Date(item?.createdAt).toLocaleDateString(undefined, {
                           year: "numeric",
                           month: "short",
                           day: "numeric",

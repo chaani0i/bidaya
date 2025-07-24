@@ -9,7 +9,7 @@ import useAuth from "@/auth/useAuth";
 import Toast from "@/components/common/Toast";
 import Button from "@/components/ui/button/Button";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const Skeleton = () => (
   <div className="bg-white border border-gray-200 rounded-xl shadow-md p-6 animate-pulse">
@@ -107,6 +107,13 @@ export default function DashboardPage() {
         });
       });
   };
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetch();
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [refetch]);
 
 
   return (
@@ -127,12 +134,12 @@ export default function DashboardPage() {
             </div>
 
             {framework?.attributes?.questionnaires?.map((q, qIndex) => {
-              const hasAnswered = q.options?.some((opt) => opt.answer);
-              const hasAssignableRiskAndMemberSelected = q.options?.some(
+              const hasAnswered = q?.options?.some((opt) => opt?.answer);
+              const hasAssignableRiskAndMemberSelected = q?.options?.some(
                 (opt) =>
                   opt?.answer &&
                   opt?.type === "Risk" &&
-                  selectedMembers[opt._id]
+                  selectedMembers[opt?._id]
               );
 
               return (
@@ -161,7 +168,7 @@ export default function DashboardPage() {
                           <div className="w-full flex justify-between items-center">
                             <div>
                               <p className="font-medium text-gray-800">
-                                {opt.text}
+                                {opt?.text}
                               </p>
 
                               {opt?.answer && (
@@ -174,7 +181,7 @@ export default function DashboardPage() {
                                         : "text-green-600"
                                         }`}
                                     >
-                                      {opt.type}
+                                      {opt?.type}
                                     </span>
                                   </p>
                                 </div>
@@ -189,30 +196,38 @@ export default function DashboardPage() {
                           </div>
 
                           {opt?.answer && opt.type === "Risk" && (
-                            <select
-                              id={`assign-member-${opt._id}`}
-                              className="w-full border rounded px-3 py-2 text-sm text-gray-700"
-                              value={selectedMembers[opt._id]?.memberId || ""}
-                              onClick={(e) => e.stopPropagation()}
-                              onChange={(e) => {
-                                e.stopPropagation();
-                                const memberId = e.target.value;
-                                const team = teamMembers?.data.find((team) =>
-                                  team.members.some((m) => m.id === memberId)
-                                );
-                                handleAssignMember(opt._id, memberId, team?.id);
-                              }}
-                            >
-                              <option value="">Select member</option>
-                              {teamMembers?.data?.flatMap((team) =>
-                                team.members.map((member) => (
-                                  <option key={member.id} value={member.id}>
-                                    {member.firstName} ({team.name})
-                                  </option>
-                                ))
+                            <>
+                              {opt.member?.firstName ? (
+                                <span className="text-sm text-gray-700">
+                                  You assigned this question option "<strong>{opt?.text}</strong>" to{" "}
+                                  <strong>{opt?.member?.firstName}</strong>
+                                </span>
+                              ) : (
+                              <select
+                                id={`assign-member-${opt?._id}`}
+                                className="w-full border rounded px-3 py-2 text-sm text-gray-700"
+                                value={selectedMembers[opt._id]?.memberId || ""}
+                                onClick={(e) => e.stopPropagation()}
+                                onChange={(e) => {
+                                  e.stopPropagation();
+                                  const memberId = e.target.value;
+                                  const team = teamMembers?.data?.find((team) =>
+                                    team.members.some((m) => m?.id === memberId)
+                                  );
+                                  handleAssignMember(opt._id, memberId, team?.id);
+                                }}
+                              >
+                                <option value="">Select member</option>
+                                {teamMembers?.data?.flatMap((team) =>
+                                  team?.members.map((member) => (
+                                    <option key={member?.id} value={member?.id}>
+                                      {member?.firstName} ({team?.name})
+                                    </option>
+                                  ))
+                                )}
+                              </select>
                               )}
-                            </select>
-
+                            </>
                           )}
                         </li>
                       );
@@ -224,13 +239,13 @@ export default function DashboardPage() {
                       <Button
                         disabled={isPending}
                         onClick={() => {
-                          const optionId = Object.keys(selectedMembers).find(
-                            (id) => q.options.some((opt) => opt._id === id && opt.type === "Risk" && opt.answer)
+                          const optionId = Object.keys(selectedMembers)?.find(
+                            (id) => q.options.some((opt) => opt._id === id && opt?.type === "Risk" && opt?.answer)
                           );
 
                           if (optionId) {
                             handleSubmitAssignment({
-                              questionId: q._id,
+                              questionId: q?._id,
                               optionId,
                             });
                           }

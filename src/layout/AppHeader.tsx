@@ -175,7 +175,7 @@ const AppHeader: React.FC = () => {
             {/* <!-- Dark Mode Toggler --> */}
 
             {!user?.attributes?.isMember && <NotificationDropdown />}
-                      {/* <!-- Notification Menu Area --> */}
+            {/* <!-- Notification Menu Area --> */}
           </div>
           {/* <!-- User Area --> */}
           <UserDropdown />

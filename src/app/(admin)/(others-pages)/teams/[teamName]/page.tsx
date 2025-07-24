@@ -38,7 +38,6 @@ export default function TeamDetailPage() {
   return (
     <div className="p-6 bg-white min-h-screen">
       <div className="max-w-7xl mx-auto">
-        {/* Header Section */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 pb-4 border-b border-gray-200">
           <div>
             <p className="text-sm font-medium text-gray-500 mb-1">Team Name:</p>
@@ -55,14 +54,6 @@ export default function TeamDetailPage() {
           </button>
         </div>
 
-        {/* Team Description */}
-        {team?.description && (
-          <p className="text-base text-gray-600 mb-8 leading-relaxed">
-            {team.description}
-          </p>
-        )}
-
-        {/* Members Section */}
         <h2 className="text-xl font-semibold text-gray-800 mb-6">
           Team Members
         </h2>
@@ -90,14 +81,14 @@ export default function TeamDetailPage() {
                     className="border-t border-gray-200 hover:bg-gray-50"
                   >
                     <td className="px-6 py-3 text-gray-900 text-sm font-medium">
-                      {member.firstName}
+                      {member?.firstName}
                     </td>
                     <td className="px-6 py-3 text-gray-600 text-sm">
-                      {member.email}
+                      {member?.email}
                     </td>
                     <td className="px-6 py-3">
                       <span className="px-3 py-1 text-xs font-semibold text-indigo-700 bg-indigo-100 rounded-full">
-                        {member.teamRole}
+                        {member?.teamRole}
                       </span>
                     </td>
                   </tr>
@@ -112,7 +103,6 @@ export default function TeamDetailPage() {
         )}
       </div>
 
-      {/* Add Member Modal */}
       <AddMemberModal
         isOpen={isModalOpen}
         closeModal={closeModal}

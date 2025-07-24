@@ -8,7 +8,7 @@ const TeamMemberQuestionList = () => {
   const { user } = useAuth();
   const { data } = useTeamsAssign(user?.id);
   const { mutateAsync } = useUpdateQuestionType();
-  const [loadingId, setLoadingId] = useState(null); // track which button is loading
+  const [loadingId, setLoadingId] = useState(null); 
 
   const assignments = data?.data || [];
 
@@ -67,7 +67,7 @@ const TeamMemberQuestionList = () => {
                 type: option?.type,
                 memberId: member?.id,
                 receiverId: teamUser?.id,
-                frameworkId: q.framework?.id,
+                frameworkId: q?.framework?.id,
                 optionId: option?.id,
               };
 
@@ -78,10 +78,10 @@ const TeamMemberQuestionList = () => {
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-900">Team: {row.team}</h3>
+                      <h3 className="text-lg font-semibold text-gray-900">Team: {row?.team}</h3>
                     </div>
                     <span
-                      className={`px-2 py-1 rounded-full text-xs font-medium ${row.type === 'Risk'
+                      className={`px-2 py-1 rounded-full text-xs font-medium ${row?.type === 'Risk'
                         ? 'bg-red-100 text-red-600'
                         : 'bg-green-100 text-green-600'
                         }`}
@@ -91,15 +91,15 @@ const TeamMemberQuestionList = () => {
                   </div>
 
                   <div className="text-sm text-gray-700 space-y-1 mb-4">
-                    <p><span className="font-medium">Framework:</span> {row.framework}</p>
-                    <p><span className="font-medium">Question:</span> {row.question}</p>
-                    <p><span className="font-medium">Option:</span> {row.option}</p>
+                    <p><span className="font-medium">Framework:</span> {row?.framework}</p>
+                    <p><span className="font-medium">Question:</span> {row?.question}</p>
+                    <p><span className="font-medium">Option:</span> {row?.option}</p>
                   </div>
 
                   {option?.type === "Risk" ? (
                     <Button
                       onClick={() => handlePrintPayload(row)}
-                      disabled={loadingId === row.id}
+                      disabled={loadingId === row?.id}
                       className="mt-auto px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200"
                     >
                       {loadingId === row.id ? 'Updating...' : 'Update Question Type'}
