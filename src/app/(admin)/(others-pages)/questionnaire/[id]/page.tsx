@@ -44,7 +44,7 @@ export default function DashboardPage() {
       const response = await submitOptionAsync({
         userId: user?.id,
         frameworkId: id,
-        response: [{ question: q, answer: opt._id }],
+        response: [{ question: q, answer: opt.Id }],
       });
 
       if (response?.status === 200) {
@@ -139,7 +139,7 @@ export default function DashboardPage() {
                 (opt) =>
                   opt?.answer &&
                   opt?.type === "Risk" &&
-                  selectedMembers[opt?._id]
+                  selectedMembers[opt?.Id]
               );
 
               return (
@@ -156,7 +156,7 @@ export default function DashboardPage() {
                         <li
                           onClick={() => {
                             if (!isDisabled) {
-                              handleOptionClick({ opt, q: q._id });
+                              handleOptionClick({ opt, q: q.Id });
                             }
                           }}
                           key={optIndex}
@@ -197,16 +197,16 @@ export default function DashboardPage() {
 
                           {opt?.answer && opt.type === "Risk" && (
                             <>
-                              {opt.member?.firstName ? (
+                              {opt?.assignedTo?.firstName ? (
                                 <span className="text-sm text-gray-700">
                                   You assigned this question option "<strong>{opt?.text}</strong>" to{" "}
-                                  <strong>{opt?.member?.firstName}</strong>
+                                  <strong>{opt?.assignedTo?.firstName}</strong>
                                 </span>
                               ) : (
                               <select
-                                id={`assign-member-${opt?._id}`}
+                                id={`assign-member-${opt?._Id}`}
                                 className="w-full border rounded px-3 py-2 text-sm text-gray-700"
-                                value={selectedMembers[opt._id]?.memberId || ""}
+                                value={selectedMembers[opt.Id]?.memberId || ""}
                                 onClick={(e) => e.stopPropagation()}
                                 onChange={(e) => {
                                   e.stopPropagation();
@@ -214,7 +214,7 @@ export default function DashboardPage() {
                                   const team = teamMembers?.data?.find((team) =>
                                     team.members.some((m) => m?.id === memberId)
                                   );
-                                  handleAssignMember(opt._id, memberId, team?.id);
+                                  handleAssignMember(opt.Id, memberId, team?.id);
                                 }}
                               >
                                 <option value="">Select member</option>
@@ -240,12 +240,12 @@ export default function DashboardPage() {
                         disabled={isPending}
                         onClick={() => {
                           const optionId = Object.keys(selectedMembers)?.find(
-                            (id) => q.options.some((opt) => opt._id === id && opt?.type === "Risk" && opt?.answer)
+                            (id) => q.options.some((opt) => opt.Id === id && opt?.type === "Risk" && opt?.answer)
                           );
 
                           if (optionId) {
                             handleSubmitAssignment({
-                              questionId: q?._id,
+                              questionId: q?.Id,
                               optionId,
                             });
                           }

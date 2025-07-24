@@ -19,9 +19,6 @@ export default function NotificationDropdown() {
   const handleClick = async () => {
     toggleDropdown();
     await mutateAsync(user?.id)
-      .then((response) => {
-        console.log(response)
-      })
   };
   const hasUnread = data?.data?.notifications?.some((item: any) => !item?.isRead);
   useEffect(() => {

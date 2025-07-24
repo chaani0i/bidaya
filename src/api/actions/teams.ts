@@ -59,7 +59,7 @@ export const useUpdateQuestionType = () => {
   return useMutation({
     mutationFn: updateQuestionType,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["updateQuestionType"] });
+      queryClient.invalidateQueries({ queryKey: ["getTeamsAssign"] });
     },
   });
 };

@@ -64,11 +64,11 @@ const TeamMemberQuestionList = () => {
                 framework: q.framework?.name,
                 question: q.questionnaires?.[0]?.question,
                 option: option?.text,
-                type: option?.type,
+                type: q?.selectedOptionType,
                 memberId: member?.id,
                 receiverId: teamUser?.id,
                 frameworkId: q?.framework?.id,
-                optionId: option?.id,
+                optionId: q?.selectedOptionId,
               };
 
               return (
@@ -96,7 +96,7 @@ const TeamMemberQuestionList = () => {
                     <p><span className="font-medium">Option:</span> {row?.option}</p>
                   </div>
 
-                  {option?.type === "Risk" ? (
+                  {row?.type === "Risk" ? (
                     <Button
                       onClick={() => handlePrintPayload(row)}
                       disabled={loadingId === row?.id}
