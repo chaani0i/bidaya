@@ -15,7 +15,11 @@ export default function NotificationDropdown() {
   console.log(data?.data)
 
   const toggleDropdown = () => setIsOpen(!isOpen);
-  const closeDropdown = () => setIsOpen(false);
+  const closeDropdown = () => {
+    setIsOpen(false)
+    refetch();
+
+  };
   const handleClick = async () => {
     toggleDropdown();
     await mutateAsync(user?.id)
