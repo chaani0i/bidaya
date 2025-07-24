@@ -1,7 +1,5 @@
 "use client";
-import { useRegisterMutation } from "@/api/actions/auth";
-import useAuth from "@/auth/useAuth";
-// import Checkbox from "@/components/form/input/Checkbox";
+
 import Input from "@/components/form/input/InputField";
 import Label from "@/components/form/Label";
 import Button from "@/components/ui/button/Button";

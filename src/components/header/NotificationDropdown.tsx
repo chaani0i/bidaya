@@ -1,11 +1,16 @@
 "use client";
-import Image from "next/image";
-import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { Dropdown } from "../ui/dropdown/Dropdown";
 import { DropdownItem } from "../ui/dropdown/DropdownItem";
 import { useGetAllNotifications, useUpdateNotificationType } from "@/api/actions/teams";
 import useAuth from "@/auth/useAuth";
+interface Notification {
+  id: string;
+  text: string;
+  description: string;
+  createdAt: string;
+  isRead: boolean;
+}
 
 export default function NotificationDropdown() {
   const { user } = useAuth()
@@ -24,7 +29,7 @@ export default function NotificationDropdown() {
     toggleDropdown();
     await mutateAsync(user?.id)
   };
-  const hasUnread = data?.data?.notifications?.some((item: any) => !item?.isRead);
+  const hasUnread = data?.data?.notifications?.some((item: Notification) => !item?.isRead);
   useEffect(() => {
     const interval = setInterval(() => {
       refetch();
@@ -77,37 +82,37 @@ export default function NotificationDropdown() {
         </div>
 
         <ul className="flex flex-col h-auto overflow-y-auto custom-scrollbar">
-          {data?.data?.notifications?.length > 0 ? (
-            data.data.notifications.map((item: any) => (
-              <li key={item.id}>
-                <DropdownItem
-                  onItemClick={closeDropdown}
-                  className={`flex gap-3 rounded-lg border-b border-gray-100 p-3 px-4.5 py-3 hover:bg-gray-100 dark:border-gray-800 dark:hover:bg-white/5 ${!item?.isRead ? "bg-gray-50 dark:bg-gray-800/50" : ""
-                    }`}
-                >
-                  <span className="block ml-3">
-                    <span className="mb-1.5 block space-x-1 text-theme-sm text-gray-500 dark:text-gray-400">
-                      <span className="font-medium text-gray-800 dark:text-white/90">
-                        {item?.text}
+            {data?.data?.notifications?.length > 0 ? (
+              data.data.notifications.map((item: Notification) => (
+                <li key={item.id}>
+                  <DropdownItem
+                    onItemClick={closeDropdown}
+                    className={`flex gap-3 rounded-lg border-b border-gray-100 p-3 px-4.5 py-3 hover:bg-gray-100 dark:border-gray-800 dark:hover:bg-white/5 ${!item?.isRead ? "bg-gray-50 dark:bg-gray-800/50" : ""
+                      }`}
+                  >
+                    <span className="block ml-3">
+                      <span className="mb-1.5 block space-x-1 text-theme-sm text-gray-500 dark:text-gray-400">
+                        <span className="font-medium text-gray-800 dark:text-white/90">
+                          {item?.text}
+                        </span>
+                        <span className="text-gray-600 dark:text-gray-400">
+                          — {item?.description}
+                        </span>
                       </span>
-                      <span className="text-gray-600 dark:text-gray-400">
-                        — {item?.description}
+                      <span className="flex items-center gap-2 text-gray-500 text-theme-xs dark:text-gray-400">
+                        <span>
+                          {new Date(item?.createdAt).toLocaleDateString(undefined, {
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric",
+                          })}
+                        </span>
                       </span>
                     </span>
-                    <span className="flex items-center gap-2 text-gray-500 text-theme-xs dark:text-gray-400">
-                      <span>
-                        {new Date(item?.createdAt).toLocaleDateString(undefined, {
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                        })}
-                      </span>
-                    </span>
-                  </span>
-                </DropdownItem>
-              </li>
-            ))
-          ) : (
+                  </DropdownItem>
+                </li>
+              ))
+            ) : (
             <li className="text-gray-500 text-center py-4 dark:text-gray-400">
               No notifications found.
             </li>
