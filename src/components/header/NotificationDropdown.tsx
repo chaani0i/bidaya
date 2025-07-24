@@ -22,21 +22,12 @@ export default function NotificationDropdown() {
       .then((response) => {
         console.log(response)
       })
-
-    if (!isOpen) {
-      refetch()
-    }
   };
-
-  const notificationItemClasses = (isRead: boolean) =>
-    `flex gap-3 rounded-lg border-b border-gray-100 p-3 px-4.5 py-3 hover:bg-gray-100 dark:border-gray-800 dark:hover:bg-white/5 ${!isRead ? "bg-gray-50 dark:bg-gray-800/50" : ""
-    }`;
   const hasUnread = data?.data?.notifications?.some((item: any) => !item.isRead);
-
   useEffect(() => {
     const interval = setInterval(() => {
       refetch();
-    }, 6000);
+    }, 30000);
 
     return () => clearInterval(interval);
   }, [refetch]);
@@ -77,7 +68,7 @@ export default function NotificationDropdown() {
             Notification
           </h5>
           <button
-            onClick={toggleDropdown}
+            onClick={closeDropdown}
             className="text-gray-500 transition hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
           >
             ✕

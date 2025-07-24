@@ -110,25 +110,29 @@ const TeamMemberQuestionList = () => {
                   <td className="py-3 px-4">
                     <span
                       className={`px-2 py-1 rounded-full text-xs font-medium ${row.type === 'Risk'
-                          ? 'bg-red-100 text-red-600'
-                          : 'bg-green-100 text-green-600'
+                        ? 'bg-red-100 text-red-600'
+                        : 'bg-green-100 text-green-600'
                         }`}
                     >
                       {row.type}
                     </span>
                   </td>
-                  <div className="flex justify-center items-center">
-                    <Button
-                      onClick={() => handlePrintPayload(row)}
-                      disabled={loadingId === row.id}
-                      className={`w-[120px] h-[32px] text-sm font-medium rounded-md mt-[6px] ${loadingId === row.id
+                  <td className="py-3 px-4 text-center align-middle">
+                    {row.type === 'Risk' ? (
+                      <Button
+                        onClick={() => handlePrintPayload(row)}
+                        disabled={loadingId === row.id}
+                        className={`w-[120px] text-sm font-medium rounded-md ${loadingId === row.id
                           ? 'bg-blue-300 text-white cursor-not-allowed'
                           : 'bg-blue-600 hover:bg-blue-700 text-white'
-                        }`}
-                    >
-                      {loadingId === row.id ? 'Updating...' : 'Update Type'}
-                    </Button>
-                  </div>
+                          }`}
+                      >
+                        {loadingId === row.id ? 'Updating...' : 'Update Type'}
+                      </Button>
+                    ) : (
+                      <span className="text-gray-500 text-sm">Already updated</span>
+                    )}
+                  </td>
 
                 </tr>
               ))}

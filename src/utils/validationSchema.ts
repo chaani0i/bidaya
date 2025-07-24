@@ -75,7 +75,7 @@ export const TeamModalValidation = yup.object().shape({
         .string()
         .email("Please enter a valid email.")
         .required("Member email is required."),
-      role: yup.string().required("Role is required."),
+      role: yup.string().required("Member Role is required."),
     })
   ).min(1, "At least one member is required."),
 });
@@ -87,7 +87,7 @@ export const AddMemberValidiation = yup.object().shape({
         .string()
         .email("Please enter a valid email.")
         .required("Member email is required."),
-      role: yup.string().required("Role is required."),
+      role: yup.string().required("Member Role is required."),
     })
   ).min(1, "At least one member is required."),
 });
