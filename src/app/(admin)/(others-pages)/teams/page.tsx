@@ -16,13 +16,13 @@ export default function TeamsPage() {
   const closeModal = () => setIsModalOpen(false);
 
   const handleCardClick = (team) => {
-    push(`/teams/${team.teamName}?data=${encodeURIComponent(JSON.stringify(team))}`);
+    push(`/teams/${team?.teamName}?data=${encodeURIComponent(JSON.stringify(team))}`);
   };
 
   const teams = [...(data?.data || [])];
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Teams</h1>
@@ -44,16 +44,16 @@ export default function TeamsPage() {
             <div
               key={team.id || index}
               onClick={() => handleCardClick(team)}
-              className="cursor-pointer rounded-lg border border-gray-200 p-5 shadow-sm transition hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
+              className="cursor-pointer rounded-lg border border-gray-200 p-5 shadow-sm transition hover:shadow-md dark:border-gray-700 bg-white dark:bg-gray-800"
             >
               <h2 className="text-lg font-semibold text-gray-800 dark:text-white">
-                {team.name}
+                {team?.name}
               </h2>
               <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">
-                {team.description || 'A team that focuses on success and excellence.'}
+                {team?.description || 'A team that focuses on success and excellence.'}
               </p>
               <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
-                👥 {team.members?.length || 0} {team.members?.length === 1 ? 'member' : 'members'}
+                👥 {team?.members?.length || 0} {team?.members?.length === 1 ? 'member' : 'members'}
               </p>
             </div>
           ))}

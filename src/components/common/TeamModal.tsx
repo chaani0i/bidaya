@@ -36,7 +36,7 @@ const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) => {
         {
           name: "",
           email: "",
-          role: "Member",
+          role: "",
         },
       ],
     },
@@ -57,10 +57,10 @@ const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) => {
             closeModal();
           }
         })
-        .catch(() => {
+        .catch((error) => {
           Toast({
             type: "error",
-            message: "Something went wrong please try again",
+            message: error?.response?.data?.error?.[0]?.message,
           });
         });
     },
@@ -69,7 +69,7 @@ const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) => {
   const handleAddMember = () => {
     formik.setFieldValue("members", [
       ...formik.values.members,
-      { name: "", email: "", role: "Member" },
+      { name: "", email: "", role: "" },
     ]);
   };
 
@@ -79,27 +79,18 @@ const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) => {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+    e: React.ChangeEvent<HTMLInputElement>,
     index?: number
   ) => {
     const { name, value } = e.target;
 
     if (index !== undefined) {
       const updatedMembers = [...formik.values.members];
-      updatedMembers[index][name] = value;
+      updatedMembers[index] = { ...updatedMembers[index], [name]: value };
       formik.setFieldValue("members", updatedMembers);
+    } else {
+      formik.setFieldValue(name, value);
     }
-
-    if (index === undefined && name === "name") {
-      formik.setFieldValue("name", value);
-    }
-  };
-
-  const roleOptions = {
-    Danger: "danger",
-    Success: "success",
-    Primary: "primary",
-    Warning: "warning",
   };
 
   const getMemberTouched = (index: number) =>
@@ -113,7 +104,7 @@ const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) => {
       onClose={closeModal}
       className="w-full max-w-3xl mx-auto my-10 bg-white rounded-xl shadow-2xl p-6 lg:p-10 max-h-[550px] overflow-y-auto"
     >
-      <h2 className="text-3xl font-bold mb-8 text-gray-800 text-center">Create Team</h2>
+      <h2 className="text-2xl font-semibold mb-8 text-gray-800 text-center">Create Team</h2>
 
       <form onSubmit={formik.handleSubmit} className="space-y-6">
         <div>
@@ -144,7 +135,7 @@ const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) => {
                 className="relative grid grid-cols-1 md:grid-cols-3 gap-4 p-4 border border-gray-200 rounded-lg bg-gray-50"
               >
                 <div>
-                  <label className="block text-sm font-medium mb-1 text-gray-700">Name</label>
+                  <label className="block text-sm font-medium mb-1 text-gray-700">Member Name</label>
                   <input
                     type="text"
                     name="name"
@@ -160,7 +151,7 @@ const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-1 text-gray-700">Email</label>
+                  <label className="block text-sm font-medium mb-1 text-gray-700">Member Email</label>
                   <input
                     type="email"
                     name="email"
@@ -176,24 +167,21 @@ const TeamModal: React.FC<ComponentCardProps> = ({ isOpen, closeModal }) => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-1 text-gray-700">Role</label>
-                  <select
+                  <label className="block text-sm font-medium mb-1 text-gray-700">Member Role</label>
+                  <input
+                    type="text"
                     name="role"
+                    placeholder="Enter role"
                     value={member.role}
                     onChange={(e) => handleChange(e, index)}
                     onBlur={formik.handleBlur}
                     className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  >
-                    {Object.entries(roleOptions).map(([label, value]) => (
-                      <option key={value} value={label}>
-                        {label}
-                      </option>
-                    ))}
-                  </select>
+                  />
                   {touched.role && errors.role && (
                     <p className="text-red-500 text-sm mt-1">{errors.role}</p>
                   )}
                 </div>
+
 
                 {formik.values.members.length > 1 && (
                   <button

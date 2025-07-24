@@ -3,7 +3,6 @@ import AddMemberModal from "@/components/teams/AddMemberModal";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
-
 interface Member {
   firstName: string;
   email: string;
@@ -18,11 +17,10 @@ interface Team {
 }
 
 export default function TeamDetailPage() {
-
   const searchParams = useSearchParams();
   const [isModalOpen, setIsModalOpen] = useState(false);
-
   const [team, setTeam] = useState<Team | null>(null);
+
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
@@ -36,46 +34,80 @@ export default function TeamDetailPage() {
       }
     }
   }, [searchParams]);
-  console.log(team)
 
   return (
-    <div className="p-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
-        <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
-          {team?.name}
-        </h1>
+    <div className="p-6 bg-white min-h-screen">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 pb-4 border-b border-gray-200">
+          <div>
+            <p className="text-sm font-medium text-gray-500 mb-1">Team Name:</p>
+            <h1 className="text-3xl font-bold text-gray-900">
+              {team?.name || "Team Details"}
+            </h1>
+          </div>
 
-        <button
-          onClick={openModal}
-          className="ml-1.5 mt-2 items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-3 text-sm font-medium text-gray-700 shadow-theme-xs hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200"
-        >
-          Add New Member
-        </button>
+          <button
+            onClick={openModal}
+            className="inline-flex items-center justify-center px-5 py-2.5 border border-gray-300 text-sm font-medium rounded-full text-gray-700 shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-colors duration-200"
+          >
+            Add New Member
+          </button>
+        </div>
 
+        <h2 className="text-xl font-semibold text-gray-800 mb-6">
+          Team Members
+        </h2>
+
+        {team?.members?.length > 0 ? (
+          <div className="overflow-x-auto rounded-lg border border-gray-200">
+            <table className="min-w-full table-auto">
+              <thead>
+                <tr className="bg-gray-100 text-left">
+                  <th className="px-6 py-3 text-sm font-semibold text-gray-700">
+                    Member Name
+                  </th>
+                  <th className="px-6 py-3 text-sm font-semibold text-gray-700">
+                    Member Email
+                  </th>
+                  <th className="px-6 py-3 text-sm font-semibold text-gray-700">
+                    Member Role
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {team.members.map((member, index) => (
+                  <tr
+                    key={index}
+                    className="border-t border-gray-200 hover:bg-gray-50"
+                  >
+                    <td className="px-6 py-3 text-gray-900 text-sm font-medium">
+                      {member?.firstName}
+                    </td>
+                    <td className="px-6 py-3 text-gray-600 text-sm">
+                      {member?.email}
+                    </td>
+                    <td className="px-6 py-3">
+                      <span className="px-3 py-1 text-xs font-semibold text-indigo-700 bg-indigo-100 rounded-full">
+                        {member?.teamRole}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="text-gray-600 text-sm mt-4">
+            No team members found.
+          </p>
+        )}
       </div>
 
-      <p className="text-gray-600 dark:text-gray-300 mb-6">{team?.description}</p>
-
-      <h2 className="text-xl font-semibold text-gray-800 dark:text-white mb-2">Team Members</h2>
-
-      {team?.members?.length > 0 ? (
-        <ul className="space-y-2">
-          {team.members.map((member, index) => (
-            <li
-              key={index}
-              className="rounded border border-gray-200 p-4 dark:border-gray-700 dark:bg-gray-800"
-            >
-              <p className="font-medium text-gray-900 dark:text-white">{member.firstName}</p>
-              <p className="text-sm text-gray-600 dark:text-gray-300">{member.email}</p>
-              <span className="text-xs font-semibold text-indigo-500">{member.teamRole}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="text-gray-500 dark:text-gray-400 mt-4">No members found in this team.</p>
-      )}
-      <AddMemberModal isOpen={isModalOpen} closeModal={closeModal} teamId={team?.id} />
+      <AddMemberModal
+        isOpen={isModalOpen}
+        closeModal={closeModal}
+        teamId={team?.id}
+      />
     </div>
   );
-
 }
