@@ -44,7 +44,12 @@ export default function SignInForm() {
               message: "Login successful!",
             });
             logIn(response?.data);
-            router.push("/");
+            if (response?.data?.attributes?.isOnboarding) {
+              router.push("/")
+            } else {
+              router.push("/framework")
+            }
+
           }
         })
         .catch(() => {

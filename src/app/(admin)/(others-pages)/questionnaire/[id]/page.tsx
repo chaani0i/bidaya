@@ -199,7 +199,7 @@ export default function DashboardPage() {
                             <>
                               {opt?.assignedTo?.firstName ? (
                                 <span className="text-sm text-gray-700">
-                                  You assigned this question option &quot;<strong>{opt?.text}</strong>&quot; to{" "}
+                                  This question option  &quot;<strong>{opt?.text}</strong>&quot; assigned to{" "}
                                   <strong>{opt?.assignedTo?.firstName}</strong>
                                 </span>
                               ) : (
