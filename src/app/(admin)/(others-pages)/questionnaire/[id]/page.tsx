@@ -42,8 +42,7 @@ export default function DashboardPage() {
   const handleOptionClick = async ({ opt, q }) => {
     try {
       const response = await submitOptionAsync({
-        userId: user?.id,
-        frameworkId: id,
+        userFrameworkId: id,
         response: [{ question: q, answer: opt.Id }],
       });
 
@@ -85,7 +84,7 @@ export default function DashboardPage() {
       teamId: selected?.teamId,
       questions: [
         {
-          framework: framework?.id,
+          userFrameworkId: id,
           questionnaires: [questionId],
           options: [optionId],
         },

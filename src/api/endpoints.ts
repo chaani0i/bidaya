@@ -6,6 +6,7 @@ export default Object.freeze({
   TEAMS: '/teams',
   ASSIGN:'/assign',
   UPDATETYPE: '/update-type',
+  SINGLE: '/single',
   MEMBERS: '/members',
   USERFRAMEWORK: '/userframework',
   FRAMEWORKERCENT:'/frameworkpercent',
