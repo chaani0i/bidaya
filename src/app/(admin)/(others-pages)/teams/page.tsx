@@ -16,10 +16,11 @@ export default function TeamsPage() {
   const closeModal = () => setIsModalOpen(false);
 
   const handleCardClick = (team) => {
-    push(`/teams/${team?.teamName}?data=${encodeURIComponent(JSON.stringify(team))}`);
+    push(`/teams/${team?.id}?data=${encodeURIComponent(JSON.stringify(team))}`);
   };
 
   const teams = [...(data?.data || [])];
+
 
   return (
     <div className="space-y-6">

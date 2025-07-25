@@ -25,7 +25,6 @@ export default function Providers({ children }: { children: ReactNode }) {
     const token = localStorage.getItem('authToken');
 
     const handleAuth = async () => {
-
       if (!token) {
         if (!allowedRoutes.includes(pathname)) {
           router.push('/signin');
@@ -36,8 +35,14 @@ export default function Providers({ children }: { children: ReactNode }) {
 
       try {
         const result = await getProfile();
+        const profile = result?.data?.data;
+        setUser(profile);
+        console.log(profile)
 
-        setUser(result?.data?.data);
+        if (profile?.attributes?.isOnboarding === false && pathname !== "/onboarding") {
+          router.push('/framework');
+        }
+
       } catch {
         localStorage.removeItem('authToken');
         if (!allowedRoutes.includes(pathname)) {
@@ -49,7 +54,7 @@ export default function Providers({ children }: { children: ReactNode }) {
     };
 
     handleAuth();
-  }, [pathname, router, allowedRoutes]);
+  }, [pathname, router]);
 
 
   if (isLoading) {
