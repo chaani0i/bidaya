@@ -39,7 +39,7 @@ export default function Providers({ children }: { children: ReactNode }) {
         setUser(profile);
         console.log(profile)
 
-        if (profile?.attributes?.isOnboarding === false && pathname !== "/onboarding") {
+        if (profile?.attributes?.isOnboarding === false && !profile?.attributes?.isMember && pathname !== "/onboarding") {
           router.push('/framework');
         }
 
