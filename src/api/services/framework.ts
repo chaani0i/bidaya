@@ -20,7 +20,7 @@ export const getOnBoardingFramework = async () => {
 };
 export const getFrameWorkById = async ({ id, userId }) => {
 
-  const response = await apiClient.get(`${endpoints.FRAMEWORK}/${id}`, {
+  const response = await apiClient.get(`${endpoints.USERFRAMEWORK}${endpoints?.SINGLE}/${id}`, {
     params: { userId: userId },
   });
   return response;
@@ -52,13 +52,9 @@ export const postFrameWorkPercentage = async ({ payload }) => {
 
   return response;
 };
-export const getFrameWorkPercentage = async (userId, frameworkId) => {
 
-  const response = await apiClient.get(`${endpoints.FRAMEWORK}/${frameworkId}`);
-  return response;
-};
 export const postFrameWorkQuestionAndOptionById = async (values) => {
-  const response = await apiClient.post(`${endpoints.FRAMEWORK}/${values?.frameworkId}`, {
+  const response = await apiClient.post(`${endpoints.FRAMEWORK}/${values?.userFrameworkId}`, {
     values: values,
   });
   return response;

@@ -34,7 +34,7 @@ export const EcommerceMetrics = () => {
         </h4>
       </div>
        
-        <Button  onClick={()=>router.push(`/questionnaire/${framework._id}`)}>Start</Button>
+        <Button  onClick={()=>router.push(`/questionnaire/${framework.userFrameworkId}`)}>Start</Button>
       
     </div>
   </div>

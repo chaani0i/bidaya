@@ -5,7 +5,6 @@ import {
   getFrameWorkById,
   postFrameWorkQuestionAndOptionById,
   postFrameWorkPercentage,
-  getFrameWorkPercentage,
   getOnBoardingFramework
 } from "../services/framework";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -61,8 +60,3 @@ export const useFrameWorkPercentage = () => {
   });
 };
 
-export const useFrameworkPercentageQuery = (userId, frameworkId) =>
-  useQuery({
-    queryKey: ["framework-percentage", userId, frameworkId],
-    queryFn: () => getFrameWorkPercentage(userId, frameworkId)
-  });

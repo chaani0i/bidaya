@@ -67,7 +67,7 @@ const TeamMemberQuestionList = () => {
                 type: q?.selectedOptionType,
                 memberId: member?.id,
                 receiverId: teamUser?.id,
-                frameworkId: q?.framework?.id,
+                frameworkId: q?.userFrameworkId?.id,
                 optionId: q?.selectedOptionId,
               };
 
