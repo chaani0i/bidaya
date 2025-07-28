@@ -37,12 +37,16 @@ export const passwordValidation = yup.object().shape({
 });
 export const onboardingValidation = yup.object().shape({
   company: yup.string().required("Company name is required."),
-  address: yup.string().required("address is required."),
-  phoneNumber: yup.string().required("Phone number is required.").matches(
-    /^(\+1\s?)?(\(\d{3}\)[-\s]?|\d{3}[-\s.]?)\d{3}[-\s.]?\d{4}$/,
-    "(e.g., 5551234567)."
-  ),
+  address: yup.string().required("Address is required."),
+  phoneNumber: yup
+    .string()
+    .required("Phone number is required.")
+    .matches(
+      /^\+?[1-9]\d{9,14}$/,
+      "Invalid phone number (e.g., +1234567890)."
+    ),
 });
+
 export const FramWorkValidation = yup.object().shape({
   selectedFrameworks: yup.array()
     .of(yup.string())
@@ -50,7 +54,7 @@ export const FramWorkValidation = yup.object().shape({
 });
 export const TeamsValidation = yup.object().shape({
   name: yup.string().required("Please enter team member"),
-  role:yup.string().required("Please choose or enter role")
+  role: yup.string().required("Please choose or enter role")
 })
 
 export const profileValidation = yup.object({

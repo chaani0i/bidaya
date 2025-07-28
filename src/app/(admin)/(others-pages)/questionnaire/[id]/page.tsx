@@ -97,6 +97,7 @@ export default function DashboardPage() {
             type: "success",
             message: "Question assign successfully!",
           });
+          setSelectedMembers([])
         }
       })
       .catch(() => {

@@ -49,7 +49,7 @@ export default function Providers({ children }: { children: ReactNode }) {
     };
 
     handleAuth();
-  }, [pathname, router, allowedRoutes]);
+  }, [pathname, router]);
 
 
   if (isLoading) {
