@@ -11,7 +11,7 @@ export const signUpValidation = yup.object().shape({
     .string()
     .min(8, ({ min }) => `Password must be at least ${min} characters`)
     .required("Password is required."),
- 
+
   termsAndCondition: yup
     .bool()
     .oneOf([true], "Please Accept Terms & Conditions")
@@ -94,4 +94,18 @@ export const AddMemberValidiation = yup.object().shape({
       role: yup.string().required("Member Role is required."),
     })
   ).min(1, "At least one member is required."),
+});
+export const changePasswordValidation = yup.object().shape({
+  currentPassword: yup
+    .string()
+    .min(8, "Password must be at least 8 characters")
+    .required("Current password is required."),
+  newPassword: yup
+    .string()
+    .min(8, "Password must be at least 8 characters")
+    .required("New password is required."),
+  confirmPassword: yup
+    .string()
+    .oneOf([yup.ref("newPassword")], "Passwords must match")
+    .required("Confirm password is required."),
 });

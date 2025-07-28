@@ -1,108 +1,23 @@
-export const notifications = [
-  {
-    id: 1,
-    name: "Terry Franci",
-    action: "requests permission to change",
-    project: "Project - Nganter App",
-    type: "Project",
-    time: "5 min ago",
-    avatar: "/images/user/user-02.jpg",
-    status: "success",
-  },
-  {
-    id: 2,
-    name: "Alena Franci",
-    action: "requests permission to change",
-    project: "Project - Nganter App",
-    type: "Project",
-    time: "8 min ago",
-    avatar: "/images/user/user-03.jpg",
-    status: "success",
-  },
-  {
-    id: 3,
-    name: "Jocelyn Kenter",
-    action: "requests permission to change",
-    project: "Project - Nganter App",
-    type: "Project",
-    time: "15 min ago",
-    avatar: "/images/user/user-04.jpg",
-    status: "success",
-  },
-  {
-    id: 4,
-    name: "Brandon Philips",
-    action: "requests permission to change",
-    project: "Project - Nganter App",
-    type: "Project",
-    time: "1 hr ago",
-    avatar: "/images/user/user-05.jpg",
-    status: "error",
-  },
-  {
-    id: 5,
-    name: "Alena Franci",
-    action: "requests permission to change",
-    project: "Project - Nganter App",
-    type: "Project",
-    time: "8 min ago",
-    avatar: "/images/user/user-03.jpg",
-    status: "success",
-  },
-  {
-    id: 6,
-    name: "Jocelyn Kenter",
-    action: "requests permission to change",
-    project: "Project - Nganter App",
-    type: "Project",
-    time: "15 min ago",
-    avatar: "/images/user/user-04.jpg",
-    status: "success",
-  },
-  {
-    id: 7,
-    name: "Brandon Philips",
-    action: "requests permission to change",
-    project: "Project - Nganter App",
-    type: "Project",
-    time: "1 hr ago",
-    avatar: "/images/user/user-05.jpg",
-    status: "error",
-  },
+
+export const profileFields = [
+  "firstName",
+  "lastName",
+  "companyName",
+  "address",
+  "phoneNumber",
+  "email",
 ];
-export const staticData = [
+
+export const profilePasswords = [
   {
-    "_id": "686510e37ce7bcb18b97bcf7",
-    "question": "Which of the following is a framework developed by the United Nations to address climate change?",
-    "options": [
-      {
-        "_id": "686510e37ce7bcb18b97bcf7_1",
-        "text": "Kyoto Protocol",
-        "weightage": 12,
-        "type": "Safe",
-        "answer": false,
-      },
-      {
-        "_id": "686510e37ce7bcb18b97bcf7_2",
-        "text": "UNFCCC",
-        "weightage": 21,
-        "type": "Safe",
-        "answer": false,
-      },
-      {
-        "_id": "686510e37ce7bcb18b97bcf3",
-        "text": "Paris Agreement",
-        "weightage": 41,
-        "type": "Risk",
-        "answer": true,
-      },
-      {
-        "_id": "686510e37ce7bcb18b97bcf5",
-        "text": "IPCC",
-        "weightage": 32,
-        "type": "Safe",
-        "answer": false,
-      }
-    ]
-  }
-];
+    name: "currentPassword",
+    label: "Current Password",
+    key: "current",
+  },
+  { name: "newPassword", label: "New Password", key: "new" },
+  {
+    name: "confirmPassword",
+    label: "Confirm Password",
+    key: "confirm",
+  },
+]
