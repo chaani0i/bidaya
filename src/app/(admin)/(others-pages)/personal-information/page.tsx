@@ -18,7 +18,7 @@ export default function PersonalInformationPage() {
   const [isEditing, setIsEditing] = useState(false);
   const { mutateAsync, isPending } = usePersonalInformation();
 
-  
+
   const formik = useFormik({
     enableReinitialize: true,
     initialValues: {
@@ -34,25 +34,21 @@ export default function PersonalInformationPage() {
     },
     validationSchema: activeTab === "profile" ? profileValidation : changePasswordValidation,
     onSubmit: async (values, { resetForm }) => {
-      let payload;
+      const formData = new FormData();
 
       if (activeTab === "profile") {
-        payload = {
-          firstName: values.firstName,
-          lastName: values.lastName,
-          companyName: values.companyName,
-          address: values.address,
-          phoneNumber: values.phoneNumber,
-          email: values.email,
-        };
+        formData.append("firstName", values.firstName);
+        formData.append("lastName", values.lastName);
+        formData.append("companyName", values.companyName);
+        formData.append("address", values.address);
+        formData.append("phoneNumber", values.phoneNumber);
+        formData.append("email", values.email);
       } else {
-        payload = {
-          currentPassword: values.currentPassword,
-          password: values.confirmPassword,
-        };
+        formData.append("currentPassword", values.currentPassword);
+        formData.append("password", values.confirmPassword);
       }
 
-      await mutateAsync(payload)
+      await mutateAsync(formData)
         .then((response) => {
           if (response?.status === 200) {
             Toast({
@@ -74,12 +70,13 @@ export default function PersonalInformationPage() {
               error?.response?.data?.error?.[0]?.title,
           });
         });
-    },
+    }
+
   });
   const handleCancelEdit = () => {
-  formik.resetForm(); // Reset to initialValues
-  setIsEditing(false); // Exit editing mode
-};
+    formik.resetForm();
+    setIsEditing(false);
+  };
 
   return (
     <div className="max-w-3xl mx-auto p-6">
@@ -111,7 +108,7 @@ export default function PersonalInformationPage() {
           {activeTab === "profile" ? (
             <ProfileForm formik={formik} isEditing={isEditing} />
           ) : (
-            <PasswordForm formik={formik}/>
+            <PasswordForm formik={formik} />
           )}
 
           <div className="flex justify-end gap-4 pt-4">
